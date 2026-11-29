@@ -11,8 +11,9 @@ public class Customer : MonoBehaviour
     private Color customerColor;
     private List<Color> possibleColors = new List<Color> { Color.black, Color.blue, Color.cyan, Color.gray, Color.green, Color.magenta, Color.red, Color.white, Color.yellow};
     private GameManager gameManager;
-    public List<float> fishBuying = new List<float> { };
-    private List<float> fishToChoose = new List<float> { };
+    public List<Vector2> fishBuying = new List<Vector2> { };
+    private List<Vector2> fishToChoose = new List<Vector2> { };
+    public float totalFishCost;
 
     void Start()
     {
@@ -35,6 +36,11 @@ public class Customer : MonoBehaviour
         }
 
         transform.GetChild(0).GetComponent<TextMeshPro>().text = $"{fishBuying.Count}";
+
+        foreach (Vector2 fish in fishBuying)
+        {
+            totalFishCost += (fish.x * fish.y);
+        }
     }
 
     private void TakeFish()

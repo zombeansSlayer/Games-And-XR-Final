@@ -9,11 +9,15 @@ public class GameManager : MonoBehaviour
 {
     public int location;
     public float totalCash;
+    public float dailyTotal;
     public float moneyPerPound;
     public CustomerSpawner customerSpawner;
+    public SaveSystem saveSystem;
     public TextMeshProUGUI clock;
-    public List<float> fishInventory = new List<float> { };
+    public List<Vector2> fishInventory = new List<Vector2>();
+    public List<Vector2> cooler = new List<Vector2>();
     public bool paused;
+    public int currentCaught;
 
     //[HideInInspector] 
     public bool controlDisplays = true;
@@ -25,8 +29,12 @@ public class GameManager : MonoBehaviour
     public float ambientVol;
 
     public bool warned = false;
-    float dayClock;
-    int day;
+    public float dayClock;
+    public int day;
+
+    public float time; // The visual time on the clock (used to make the clock go up gradually for fast travelling)
+    public bool timeMoving;
+    public bool saveDataAtGunpoint;
 
     public List<int> itemsLevel = new List<int> { 0, 0, 0, 0 }; // Advertising, Spear gun strength, Incense, Motor
 
@@ -35,15 +43,17 @@ public class GameManager : MonoBehaviour
         if (GameObject.FindGameObjectsWithTag("Game Manager").Length > 1)
             Destroy(gameObject);
         DontDestroyOnLoad(gameObject);
+    }
+
+    void Start()
+    {
+        LoadData();
 
         if (FOVVariable <= 0)
             FOVVariable = 60;
         if (lookSpeed <= 0)
             lookSpeed = 0.25f;
-    }
 
-    void Start()
-    {
         if (dayClock >= 600 && !warned)
         {
             clock.transform.parent.GetComponent<Animator>().SetTrigger("Night");
@@ -56,32 +66,30 @@ public class GameManager : MonoBehaviour
         if (paused)
             return;
 
-        if (!Cursor.visible) dayClock += Time.deltaTime / 2;
+        dayClock += Time.deltaTime;
         if (clock != null)
         {
-            if (dayClock < 240)
-                clock.text = $"{MathF.Floor(dayClock / 60) + 8}:{(int)(dayClock % 60):D2} AM";
+            if (timeMoving)
+                time = Mathf.MoveTowards(time, dayClock, 0.15f);
+
+            if (time < 240)
+                clock.text = $"{MathF.Floor(time / 60) + 8}:{(int)(time % 60):D2} AM";
             else
             {
-                clock.text = $"{MathF.Floor(dayClock / 60) - 3}:{(int)(dayClock % 60):D2} PM";
+                clock.text = $"{MathF.Floor(time / 60) - 3}:{(int)(time % 60):D2} PM";
             }
         }
 
-        if (dayClock >= 600 && !warned)
+        if (time >= 600 && !warned)
         {
             clock.transform.parent.GetComponent<Animator>().SetTrigger("Night");
             warned = true;
-        }
-
-        if (dayClock >= 660)
-        {
-            NewDay();
         }
     }
 
     public void Upgrade(int itemToUpgrade)
     {
-        if (totalCash >= Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 50)
+        if ((totalCash >= Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 50) && !((itemToUpgrade == 1 || itemToUpgrade == 3) && itemsLevel[itemToUpgrade] >= 5))
         {
             totalCash -= (Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 50).ConvertTo<float>();
             itemsLevel[itemToUpgrade]++;
@@ -89,16 +97,38 @@ public class GameManager : MonoBehaviour
 
     }
 
-    private void NewDay()
+    public void NewDay(bool goingToMain)
     {
         dayClock = 0;
         day++;
-        //SceneManager.LoadScene("Market");
-        SceneManager.LoadScene("Title Screen");
+        location = 0;
+        currentCaught = 0;
+        time = 0;
+        dailyTotal = 0;
+        saveSystem.Save();
+        saveSystem.SaveDay(day);
         warned = false;
+        if (!goingToMain)
+            SceneManager.LoadScene("Market");
+        else
+        {
+            paused = true;
+            SceneManager.LoadScene("Title Screen");
+        }
     }
     public void FastTravel(bool goingOut)
     {
+        currentCaught = 0;
+
+        if (itemsLevel[3] < 5)
+            dayClock += (20 - (itemsLevel[3] * 4)) * location;
+
+        if (!goingOut) location = 0;
+
+        saveSystem.Save();
+
+        timeMoving = false;
+
         if (goingOut && customerSpawner != null)
         {
             foreach (var cust in customerSpawner.customers)
@@ -111,10 +141,9 @@ public class GameManager : MonoBehaviour
             SceneManager.LoadScene("Boat");
         }
         else if (!goingOut)
+        {
             SceneManager.LoadScene("Market");
-
-        if (itemsLevel[3] < 5)
-            dayClock += (10 - (itemsLevel[3] * 2)) * location;
+        }
     }
 
     public void setLocation(int fishingLocation)
@@ -134,5 +163,52 @@ public class GameManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+    }
+
+    public void LoadData()
+    {
+        Data loadedData = saveSystem.Load();
+
+        masterVol = loadedData.masterVol;
+        sfxVol = loadedData.sfxVol;
+        ambientVol = loadedData.ambientVol;
+        FOVVariable = loadedData.FOV;
+        lookSpeed = loadedData.lookSpeed;
+        Screen.fullScreen = loadedData.fullScreen;
+        controlDisplays = loadedData.controlDisplays;
+
+        location = loadedData.location;
+        totalCash = loadedData.totalCash;
+        fishInventory = loadedData.fishInventory;
+        cooler = loadedData.cooler;
+        currentCaught = loadedData.currentCaught;
+        itemsLevel = loadedData.itemsLevel;
+        day = loadedData.day;
+        dayClock = loadedData.dayClock;
+        if (customerSpawner != null) customerSpawner.customers = loadedData.customers;
+        time = loadedData.time;
+        dailyTotal = loadedData.dailyTotal;
+    }
+    public void LoadDayData(int day)
+    {
+        Data loadedData = saveSystem.LoadDay(day);
+
+        location = loadedData.location;
+        totalCash = loadedData.totalCash;
+        fishInventory = loadedData.fishInventory;
+        cooler = loadedData.cooler;
+        currentCaught = loadedData.currentCaught;
+        itemsLevel = loadedData.itemsLevel;
+        day = loadedData.day;
+        dayClock = loadedData.dayClock;
+        if (customerSpawner != null) customerSpawner.customers = loadedData.customers;
+        time = loadedData.time;
+        dailyTotal = loadedData.dailyTotal;
+    }
+
+    private void OnApplicationQuit()
+    {
+        if (SceneManager.GetActiveScene().name != "Title Screen")
+            saveSystem.Save();
     }
 }

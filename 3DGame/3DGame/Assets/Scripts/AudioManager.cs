@@ -118,21 +118,45 @@ public class AudioManager : MonoBehaviour
     public void SetMasterVolume(float linearVolume)
     {
         float dB = Mathf.Clamp(linearVolume, -80f, 20f);
-        masterMixerGroup.audioMixer.SetFloat("MasterVolume", dB);
+        
+        if (dB == -20)
+        {
+            masterMixerGroup.audioMixer.SetFloat("MasterVolume", -80);
+        }
+        else
+            masterMixerGroup.audioMixer.SetFloat("MasterVolume", dB);
     }
     public void SetMusicVolume(float linearVolume)
     {
         float dB = Mathf.Clamp(linearVolume, -80f, 20f);
-        masterMixerGroup.audioMixer.SetFloat("MusicVolume", dB);
+
+        if (dB == -20)
+        {
+            masterMixerGroup.audioMixer.SetFloat("MusicVolume", -80);
+        }
+        else
+            masterMixerGroup.audioMixer.SetFloat("MusicVolume", dB);
     }
     public void SetSFXVolume(float linearVolume)
     {
         float dB = Mathf.Clamp(linearVolume, -80f, 20f);
-        masterMixerGroup.audioMixer.SetFloat("SFXVolume", dB);
+
+        if (dB == -20)
+        {
+            masterMixerGroup.audioMixer.SetFloat("SFXVolume", -80);
+        }
+        else
+            masterMixerGroup.audioMixer.SetFloat("SFXVolume", dB);
     }
     public void SetAmbientVolume(float linearVolume)
     {
         float dB = Mathf.Clamp(linearVolume, -80f, 20f);
-        masterMixerGroup.audioMixer.SetFloat("AmbientVolume", dB);
+
+        if (dB == -20)
+        {
+            masterMixerGroup.audioMixer.SetFloat("AmbientVolume", -80);
+        }
+        else
+            masterMixerGroup.audioMixer.SetFloat("AmbientVolume", dB);
     }
 }

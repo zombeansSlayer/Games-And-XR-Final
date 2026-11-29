@@ -1,23 +1,12 @@
-FOR DEMO (hopefully by Saturday):
-
-Simple settings
-
 FOR FINISHED PRODUCT (hopefully before December):
 
-Market Scene Refinements and Finish
-Customer Character Model
+Customer Character Model Refinements
 Customer Character Animations
-Fish Transport from Cooler to Storage Mechanics
-Proper Title Screen
+Proper Title Screen (maybe)
 Settings
 All Market Sounds
 Meta/Macro Balance
 Game Ending
-Goal Established
-Proper UI
-Cross-day Results and Between Area Loading Graphic
-Better Font
-Clock UI
 Various fixes
 
 TO DO AFTER (whatever time remains)

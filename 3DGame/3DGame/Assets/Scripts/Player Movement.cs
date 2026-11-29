@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public Camera mainCam;
     public GameObject pauseMenu;
+    public GameObject endOfDayScreen;
     public Rigidbody rb;
     public float moveSpeed;
     public float accel;
@@ -21,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     bool paused = false;
     private bool hadMouseWhenPaused = false;
     private bool usingController = false;
+    private bool dayOver;
 
     private GameManager gameManager;
     private AudioManager audioManager;
@@ -46,6 +48,13 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         usingController = controlsManager.usingController;
+
+        if (gameManager.dayClock >= 660 && !dayOver && (gun == null || gun.reeling == false))
+        {
+            endOfDayScreen.SetActive(true);
+            gameManager.CursorLock(false);
+            dayOver = true;
+        }
         // PLAYER AND CAMERA MOVEMENT
         if (Cursor.visible == false)
         {
@@ -120,6 +129,11 @@ public class PlayerMovement : MonoBehaviour
     public void setLocation(int i)
     {
         gameManager.setLocation(i);
+    }
+    public void newDay(bool b)
+    {
+        gameManager.NewDay(b);
+        dayOver = false;
     }
     public void CursorLock(bool i)
     {

@@ -6,12 +6,15 @@ public class WaterFlow : MonoBehaviour
     public float waterSpeed;
     public float waterSpeedVarianceSpeed;
 
+    public bool market;
+
     private float baseSpeed;
     private float waterSpeedTarget;
 
     private void Start()
     {
-        transform.localEulerAngles = new Vector3(0, Random.Range(0, 360), 0);
+        if (!market)
+            transform.localEulerAngles = new Vector3(0, Random.Range(0, 360), 0);
 
         baseSpeed = waterSpeed;
         waterSpeedTarget = Random.Range(0, 2f) * baseSpeed;

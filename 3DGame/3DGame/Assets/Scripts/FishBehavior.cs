@@ -35,6 +35,7 @@ public class FishBehavior : MonoBehaviour
             else if (gameManager.location == 3) sizes.Add(Random.Range(1.2f, 2f));
             else if (gameManager.location == 4) sizes.Add(Random.Range(2f, 2.9f));
             else if (gameManager.location == 5) sizes.Add(Random.Range(2.9f, 3.5f));
+            else if (gameManager.location == 6) sizes.Add(Random.Range(1f, 1.5f) + gameManager.itemsLevel[2]);
         }
         float currentBiggest = 0;
         foreach (float size in sizes)

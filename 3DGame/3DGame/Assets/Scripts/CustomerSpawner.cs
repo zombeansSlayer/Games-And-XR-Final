@@ -2,6 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class CustomerSpawner : MonoBehaviour
 {
@@ -15,11 +16,13 @@ public class CustomerSpawner : MonoBehaviour
 
     float customerSpawnCooldown;
 
-    private void Start()
+    public TextMeshPro RegisterResult;
+
+    private void Awake()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
         gameManager.customerSpawner = this;
-        customerSpawnCooldown = UnityEngine.Random.Range(16, 20);
+        customerSpawnCooldown = 10 - (gameManager.itemsLevel[0] * 2);
     }
     private void Update()
     {
@@ -30,8 +33,13 @@ public class CustomerSpawner : MonoBehaviour
         if (customerSpawnCooldown <= 0 && gameManager.fishInventory.Count > 0)
         {
             SpawnCustomer();
-            customerSpawnCooldown = UnityEngine.Random.Range(16, 20);
+            customerSpawnCooldown = 10 - (gameManager.itemsLevel[0] * 2);
         }
+
+        if (customers.Count > 0)
+            RegisterResult.text = $"${customers[0].GetComponent<Customer>().totalFishCost:.00}";
+        else
+            RegisterResult.text = string.Empty;
     }
     void SpawnCustomer()
     {

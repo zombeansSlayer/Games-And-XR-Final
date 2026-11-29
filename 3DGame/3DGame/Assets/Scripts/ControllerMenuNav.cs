@@ -49,8 +49,6 @@ public class ControllerMenuNav : MonoBehaviour
                 pointerTransform.SetParent(selectedButton.gameObject.transform);
                 pointerTransform.anchoredPosition = new Vector2(60, 0);
                 pointerTransform.sizeDelta = new Vector2(100, 0);
-                //pointerTransform.anchorMin = new Vector3(1, 0.5f);
-                //pointerTransform.anchorMax = new Vector3(1, 0.5f);
             }
             else
             {
@@ -139,6 +137,15 @@ public class ControllerMenuNav : MonoBehaviour
             pointerTransform.SetParent(GameObject.Find("Canvas").transform);
             pointerTransform.anchoredPosition = new Vector2(60, 0);
             pointerTransform.sizeDelta = new Vector2(100, 0);
+        }
+    }
+
+    public void ResetButtonLibrary(GameObject parentOfButtons) // So far only to be used with the saves menu
+    {
+        menu.Clear();
+        foreach (Button button in parentOfButtons.GetComponentsInChildren<Button>())
+        {
+            menu.Add(button);
         }
     }
 

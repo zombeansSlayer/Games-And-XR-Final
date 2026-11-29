@@ -68,6 +68,8 @@ public class GUN : MonoBehaviour
         audioManager = GameObject.FindWithTag("Audio Manager").GetComponent<AudioManager>();
         controlsManager = GameObject.FindWithTag("Controls Manager").GetComponent<ControlsManager>();
 
+        gameManager.LoadData();
+
         if (mainCam == null)
             mainCam = Camera.current.gameObject;
 
@@ -186,7 +188,7 @@ public class GUN : MonoBehaviour
                     reelButton.RemoveAt(i);
                 }
             }
-            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 1.5f) + 1f);
+            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 2f) + 1f);
 
             spearProjectile.transform.position = fish.transform.position;
 
@@ -266,7 +268,7 @@ public class GUN : MonoBehaviour
                     audioManager.PlayAudio(9);
                     audioManager.ChangeAudioVolume(17, -0.3f);
                 }
-                reelTimer = 0.3f;
+                reelTimer = 0.5f;
             }
 
             if (reelTimer < -0.75f)
@@ -477,6 +479,7 @@ public class GUN : MonoBehaviour
         handAncAnim.enabled = true;
         handAncAnim.SetTrigger("Finish");
         caught++;
+        gameManager.currentCaught = caught;
 
         float lbs = fish.GetComponent<FishBehavior>().sizeModifier;
 
@@ -492,7 +495,10 @@ public class GUN : MonoBehaviour
             caughtScreen.transform.GetChild(4).gameObject.SetActive(true);
         }
 
-            gameManager.fishInventory.Add(fish.GetComponent<FishBehavior>().sizeModifier);
+        float moneyPerPound = (gameManager.location * 10) + 5;
+        if (gameManager.location == 6)
+            moneyPerPound += gameManager.itemsLevel[2] * 5;
+        gameManager.cooler.Add(new Vector2(fish.GetComponent<FishBehavior>().sizeModifier, moneyPerPound));
         Destroy(fish);
         Destroy(spearProjectile);
         spear.SetActive(true);

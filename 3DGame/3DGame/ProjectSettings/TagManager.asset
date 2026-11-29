@@ -18,6 +18,7 @@ TagManager:
   - ReelButton
   - InputUI
   - InputUICT
+  - ConfirmMenuBG
   layers:
   - Default
   - TransparentFX

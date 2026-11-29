@@ -9,8 +9,10 @@ public class PlayerMarketManagement : MonoBehaviour
     public Transform cameraTransform;
     public TextMeshProUGUI interactText;
     public GameObject interactGraphic;
+    public GameObject fishHoldingGraphic;
     public float maxInteractDistance;
     public LayerMask interactableLayer;
+    public Vector2 fishHolding;
 
     public List<TextMeshProUGUI> upgradeCostText = new List<TextMeshProUGUI> { };
 
@@ -29,6 +31,8 @@ public class PlayerMarketManagement : MonoBehaviour
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
         controlsManager = GameObject.FindWithTag("Controls Manager").GetComponent<ControlsManager>();
+
+        gameManager.LoadData();
 
         UpdateCostNumbers();
         UpdateValueNumbers();
@@ -74,9 +78,10 @@ public class PlayerMarketManagement : MonoBehaviour
             return;
         }
 
-        foreach (var fish in customers.customers[0].GetComponent<Customer>().fishBuying)
+        foreach (Vector2 fish in customers.customers[0].GetComponent<Customer>().fishBuying)
         {
-            gameManager.totalCash += gameManager.moneyPerPound * fish;
+            gameManager.totalCash += fish.x * fish.y;
+            gameManager.dailyTotal += fish.x * fish.y;
             gameManager.fishInventory.Remove(fish);
         }
 
@@ -84,26 +89,69 @@ public class PlayerMarketManagement : MonoBehaviour
         customers.customers.RemoveAt(0);
         customers.UpdateLine();
     }
+    public void TakeFishFromCooler(string noFishText)
+    {
+        if (gameManager.cooler.Count <= 0)
+        {
+            interactText.text = noFishText;
+            return;
+        }
+        else if (fishHolding != Vector2.zero)
+        {
+            interactText.text = "You're already holding a fish. Take your fish to the box with ice in it so customers can buy it.";
+            return;
+        }
+
+
+        int selectedFish = UnityEngine.Random.Range(0, gameManager.cooler.Count);
+
+        fishHolding = gameManager.cooler[selectedFish];
+
+        fishHoldingGraphic.SetActive(true);
+        fishHoldingGraphic.transform.localScale = Vector3.one * 5;
+        fishHoldingGraphic.transform.localScale *= fishHolding.x;
+    }
+    public void PutFishOnDisplay(string noFishText)
+    {
+        if (fishHolding == Vector2.zero)
+        {
+            interactText.text = noFishText;
+            return;
+        }
+
+        gameManager.fishInventory.Add(fishHolding);
+        gameManager.cooler.Remove(fishHolding);
+        fishHolding = Vector2.zero;
+
+        fishHoldingGraphic.SetActive(false);
+    }
 
     public void UpdateCostNumbers()
     {
         int i = 0;
         foreach (var button in upgradeCostText)
         {
-            button.text = $"${(Math.Pow(gameManager.itemsLevel[i] + 1, 2) * 50)}";
+            if ((i == 0 || i == 3) && gameManager.itemsLevel[i] >= 5)
+            {
+                button.text = $"Max";
+            }
+            else
+            {
+                button.text = $"${(Math.Pow(gameManager.itemsLevel[i] + 1, 2) * 50)}";
+            }
             i++;
         }
         int j = 0;
         foreach (var level in levelText)
         {
-            level.text = $"{gameManager.itemsLevel[j] + 1}";
+            level.text = $"Level: {gameManager.itemsLevel[j] + 1}";
             j++;
         }
     }
 
     public void UpdateValueNumbers()
     {
-        valueUI[0].text = $"${MathF.Round(gameManager.totalCash)}.{((int)(gameManager.totalCash * 100) % 100):D2}";
+        valueUI[0].text = $"${MathF.Floor(gameManager.totalCash)}.{((int)(gameManager.totalCash * 100) % 100):D2}";
 
         int totalFish = gameManager.fishInventory.Count;
         foreach (var customer in customers.customers)

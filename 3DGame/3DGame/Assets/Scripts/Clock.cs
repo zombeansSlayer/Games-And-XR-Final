@@ -5,7 +5,7 @@ public class Clock : MonoBehaviour
 {
     private GameManager gameManager;
 
-    void Start()
+    void Awake()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
 
