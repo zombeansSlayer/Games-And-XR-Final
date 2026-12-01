@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Customer.ma
-//Last modified: Mon, Nov 30, 2026 11:10:31 AM
+//Last modified: Mon, Nov 30, 2026 05:54:13 PM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
@@ -13,7 +13,7 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Pro v2009 (Build: 26200)";
-fileInfo "UUID" "C2DC8C19-422D-565C-C392-D795D5384477";
+fileInfo "UUID" "F11ECB9D-4FC2-E16A-5EE5-6282E611A4C5";
 createNode transform -n "HumanMesh";
 	rename -uid "CA288777-564D-71D4-7283-4FB980A2D259";
 createNode mesh -n "HumanMeshShape" -p "HumanMesh";
@@ -9461,13 +9461,13 @@ createNode mesh -n "polySurfaceShape1" -p "HumanMesh";
 createNode transform -s -n "persp";
 	rename -uid "F3BED580-48A0-16C4-4882-99B971A900FB";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" -0.31268856156719738 6.5623343731393238 15.047909790738068 ;
-	setAttr ".r" -type "double3" -24.338352729795204 358.20000000024504 -9.9441402124817175e-17 ;
+	setAttr ".t" -type "double3" -18.164247064600254 22.668242704895302 25.750394153676723 ;
+	setAttr ".r" -type "double3" -29.138352729794892 327.00000000024136 0 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "12BADBBA-422D-053A-D254-8EA9C69355B2";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 15.618875982933055;
+	setAttr ".coi" 36.889432337454096;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
