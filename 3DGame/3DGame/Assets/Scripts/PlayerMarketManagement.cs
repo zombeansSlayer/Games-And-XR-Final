@@ -32,8 +32,6 @@ public class PlayerMarketManagement : MonoBehaviour
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
         controlsManager = GameObject.FindWithTag("Controls Manager").GetComponent<ControlsManager>();
 
-        gameManager.LoadData();
-
         UpdateCostNumbers();
         UpdateValueNumbers();
     }
@@ -85,7 +83,13 @@ public class PlayerMarketManagement : MonoBehaviour
             gameManager.fishInventory.Remove(fish);
         }
 
-        Destroy(customers.customers[0]);
+        Customer customerScript = customers.customers[0].GetComponent<Customer>();
+
+        customerScript.facingPlayer = false;
+        customerScript.posToMoveTowards = new Vector3(-20, 1.752f, 10);
+        customerScript.walking = true;
+        customerScript.leaving = true;
+
         customers.customers.RemoveAt(0);
         customers.UpdateLine();
     }

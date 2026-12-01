@@ -71,6 +71,8 @@ public class PlayerMovement : MonoBehaviour
             mouse.y += lookDirection.y * gameManager.lookSpeed;
             mouse.y = Mathf.Clamp(mouse.y, -90, 90);
 
+            //Debug.Log(controlsManager.look.ReadValue<Vector2>());
+
             transform.rotation = Quaternion.Euler(0, mouse.x, 0);
             mainCam.transform.rotation = Quaternion.Euler(-mouse.y, mouse.x, 0);
         }

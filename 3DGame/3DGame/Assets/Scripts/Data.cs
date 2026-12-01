@@ -19,7 +19,7 @@ public class Data
     public List<int> itemsLevel = new List<int>();
     public int day;
     public float dayClock;
-    public List<GameObject> customers = new List<GameObject>();
+    public int customerCount;
     public float time;
     public float dailyTotal;
 }

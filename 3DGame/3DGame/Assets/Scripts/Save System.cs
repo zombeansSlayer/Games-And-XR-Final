@@ -46,7 +46,7 @@ public class SaveSystem : MonoBehaviour
                 itemsLevel = gameManager.itemsLevel,
                 day = gameManager.day,
                 dayClock = gameManager.dayClock,
-                customers = customersStore,
+                customerCount = customersStore.Count,
                 time = gameManager.time,
                 dailyTotal = gameManager.dailyTotal,
             });
@@ -106,7 +106,7 @@ public class SaveSystem : MonoBehaviour
                 itemsLevel = gameManager.itemsLevel,
                 day = gameManager.day,
                 dayClock = gameManager.dayClock,
-                customers = customersStore,
+                customerCount = customersStore.Count,
                 time = gameManager.time,
                 dailyTotal = gameManager.dailyTotal,
             });

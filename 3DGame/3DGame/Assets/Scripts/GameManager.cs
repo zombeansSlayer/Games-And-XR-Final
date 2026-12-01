@@ -4,6 +4,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Linq;
 
 public class GameManager : MonoBehaviour
 {
@@ -63,6 +64,12 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+
+        if (itemsLevel.Count < 4)
+        {
+            itemsLevel = new List<int> { 0, 0, 0, 0 };
+        }
+
         if (paused)
             return;
 
@@ -185,7 +192,13 @@ public class GameManager : MonoBehaviour
         itemsLevel = loadedData.itemsLevel;
         day = loadedData.day;
         dayClock = loadedData.dayClock;
-        if (customerSpawner != null) customerSpawner.customers = loadedData.customers;
+        if (customerSpawner != null) 
+        { 
+            for (int i = 0; i < loadedData.customerCount; i++)
+            {
+                customerSpawner.SpawnCustomer();
+            }
+        }
         time = loadedData.time;
         dailyTotal = loadedData.dailyTotal;
     }
@@ -201,13 +214,26 @@ public class GameManager : MonoBehaviour
         itemsLevel = loadedData.itemsLevel;
         day = loadedData.day;
         dayClock = loadedData.dayClock;
-        if (customerSpawner != null) customerSpawner.customers = loadedData.customers;
+        if (customerSpawner != null)
+        {
+            for (int i = 0; i < loadedData.customerCount; i++)
+            {
+                customerSpawner.SpawnCustomer();
+            }
+        }
         time = loadedData.time;
         dailyTotal = loadedData.dailyTotal;
     }
 
     private void OnApplicationQuit()
     {
+        if (customerSpawner != null)
+        {
+            foreach (GameObject customer in customerSpawner.customers)
+            {
+                fishInventory = fishInventory.Union(customer.GetComponent<Customer>().fishBuying).ToList<Vector2>();
+            }
+        }
         if (SceneManager.GetActiveScene().name != "Title Screen")
             saveSystem.Save();
     }

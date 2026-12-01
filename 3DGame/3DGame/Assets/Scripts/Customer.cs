@@ -9,20 +9,64 @@ public class Customer : MonoBehaviour
     //public Material customerMaterial;
 
     private Color customerColor;
+    public Animator anim;
     private List<Color> possibleColors = new List<Color> { Color.black, Color.blue, Color.cyan, Color.gray, Color.green, Color.magenta, Color.red, Color.white, Color.yellow};
     private GameManager gameManager;
     public List<Vector2> fishBuying = new List<Vector2> { };
     private List<Vector2> fishToChoose = new List<Vector2> { };
     public float totalFishCost;
+    public Vector3 posToMoveTowards;
+
+    public bool walking;
+    public bool facingPlayer;
+    public bool leaving;
+    [SerializeField] private float walkingSpeed;
 
     void Start()
     {
         customerColor = possibleColors[UnityEngine.Random.Range(0, possibleColors.Count)];
 
-        GetComponent<Renderer>().material.color = customerColor;
+        transform.GetChild(3).GetComponent<Renderer>().material.color = customerColor;
         //customerMaterial.color = customerColor;
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
 
+        PickAllFish();
+    }
+
+    private void Update()
+    {
+        if (walking)
+            transform.position = Vector3.MoveTowards(transform.position, posToMoveTowards, walkingSpeed);
+
+        if (transform.position == posToMoveTowards)
+        {
+            walking = false;
+            if (leaving)
+            {
+                Destroy(gameObject);
+            }
+
+            if (facingPlayer)
+            {
+                transform.LookAt(GameObject.FindWithTag("Player").transform);
+            }
+        }
+        else
+        {
+            transform.localEulerAngles = new Vector3(0, 270, 0);
+        }
+            anim.SetBool("Walking", walking);
+    }
+
+    private void TakeFish()
+    {
+        int choice = UnityEngine.Random.Range(0, fishToChoose.Count);
+        fishBuying.Add(fishToChoose[choice]);
+        fishToChoose.RemoveAt(choice);
+    }
+
+    public void PickAllFish()
+    {
         fishToChoose = gameManager.fishInventory;
 
         TakeFish();
@@ -35,18 +79,9 @@ public class Customer : MonoBehaviour
                 TakeFish();
         }
 
-        transform.GetChild(0).GetComponent<TextMeshPro>().text = $"{fishBuying.Count}";
-
         foreach (Vector2 fish in fishBuying)
         {
             totalFishCost += (fish.x * fish.y);
         }
-    }
-
-    private void TakeFish()
-    {
-        int choice = UnityEngine.Random.Range(0, fishToChoose.Count);
-        fishBuying.Add(fishToChoose[choice]);
-        fishToChoose.RemoveAt(choice);
     }
 }

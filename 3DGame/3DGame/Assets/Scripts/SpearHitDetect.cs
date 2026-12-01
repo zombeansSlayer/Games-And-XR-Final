@@ -11,28 +11,13 @@ public class SpearHitDetect : MonoBehaviour
         {
             hitFish = true;
         }
-        else if (other.tag == "Boat")
+        else if (other.tag == "Boat" && !hitWater)
         {
             hitOther = true;
         }
         else if (other.tag == "Water")
         {
             hitWater = true;
-        }
-    }
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.tag == "Fish")
-        {
-            hitFish = false;
-        }
-        else if (other.tag == "Boat")
-        {
-            hitOther = false;
-        }
-        else if (other.tag == "Water")
-        {
-            hitWater = false;
         }
     }
 }

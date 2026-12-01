@@ -1,12 +1,14 @@
 FOR FINISHED PRODUCT (hopefully before December):
 
-Customer Character Model Refinements
-Customer Character Animations
+PRIORITY
+Give Customers Materials
+All Market Sounds
+Game Ending
+
+SECONDARY
 Proper Title Screen (maybe)
 Settings
-All Market Sounds
 Meta/Macro Balance
-Game Ending
 Various fixes
 
 TO DO AFTER (whatever time remains)

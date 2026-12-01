@@ -10,7 +10,7 @@ public class CustomerSpawner : MonoBehaviour
 
     public GameObject customerPrefab;
     public Transform frontOfLinePosition;
-    public List<GameObject> customers = new List<GameObject> { };
+    public List<GameObject> customers = new List<GameObject>();
 
     public float customerSpacing;
 
@@ -22,7 +22,7 @@ public class CustomerSpawner : MonoBehaviour
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
         gameManager.customerSpawner = this;
-        customerSpawnCooldown = 10 - (gameManager.itemsLevel[0] * 2);
+        customerSpawnCooldown = 20 - (gameManager.itemsLevel[0] * 4);
     }
     private void Update()
     {
@@ -33,25 +33,30 @@ public class CustomerSpawner : MonoBehaviour
         if (customerSpawnCooldown <= 0 && gameManager.fishInventory.Count > 0)
         {
             SpawnCustomer();
-            customerSpawnCooldown = 10 - (gameManager.itemsLevel[0] * 2);
+            customerSpawnCooldown = 20 - (gameManager.itemsLevel[0] * 4);
         }
 
-        if (customers.Count > 0)
+        if (customers.Count > 0 && customers[0].GetComponent<Customer>().facingPlayer && customers[0].GetComponent<Customer>().posToMoveTowards == customers[0].transform.position)
             RegisterResult.text = $"${customers[0].GetComponent<Customer>().totalFishCost:.00}";
         else
             RegisterResult.text = string.Empty;
     }
-    void SpawnCustomer()
+    public void SpawnCustomer()
     {
-        customers.Add(Instantiate(customerPrefab, new Vector3(frontOfLinePosition.position.x + (customerSpacing * customers.Count), frontOfLinePosition.position.y, frontOfLinePosition.position.z), Quaternion.identity));
+        GameObject spawnedCustomer = Instantiate(customerPrefab, new Vector3(frontOfLinePosition.position.x + (customerSpacing * customers.Count) + 8f, frontOfLinePosition.position.y, frontOfLinePosition.position.z), Quaternion.identity);
+        customers.Add(spawnedCustomer);
+        UpdateLine();
     }
     public void UpdateLine()
     {
-        int index = 0;
-        foreach (var customer in customers)
+        for (int i = 0; i < customers.Count; i++)
         {
-            customer.transform.position = new Vector3(frontOfLinePosition.position.x + (customerSpacing * index), frontOfLinePosition.position.y, frontOfLinePosition.position.z);
-            index++;
+            Vector3 newPos = new Vector3(frontOfLinePosition.position.x + (customerSpacing * i), 1.75f, frontOfLinePosition.position.z);
+
+            customers[i].GetComponent<Customer>().posToMoveTowards = newPos;
+            customers[i].GetComponent<Animator>().SetInteger("Position In Line", i);
+            customers[i].GetComponent<Customer>().walking = true;
+            customers[0].GetComponent<Customer>().facingPlayer = true;
         }
     }
 }
