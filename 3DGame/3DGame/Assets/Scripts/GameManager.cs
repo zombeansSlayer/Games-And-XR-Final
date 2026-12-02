@@ -10,7 +10,6 @@ public class GameManager : MonoBehaviour
 {
     public int location;
     public float totalCash;
-    public float dailyTotal;
     public float moneyPerPound;
     public CustomerSpawner customerSpawner;
     public SaveSystem saveSystem;
@@ -36,6 +35,14 @@ public class GameManager : MonoBehaviour
     public float time; // The visual time on the clock (used to make the clock go up gradually for fast travelling)
     public bool timeMoving;
     public bool saveDataAtGunpoint;
+
+    public float dailyTotal;
+    public int dailyCustomers;
+    public int dailyFish;
+    public int dailyTravelTime;
+    public int dailyHit;
+    public int dailyMiss;
+    public int dailyUpgrades;
 
     public List<int> itemsLevel = new List<int> { 0, 0, 0, 0 }; // Advertising, Spear gun strength, Incense, Motor
 
@@ -102,6 +109,7 @@ public class GameManager : MonoBehaviour
             itemsLevel[itemToUpgrade]++;
         }
 
+        dailyUpgrades++;
     }
 
     public void NewDay(bool goingToMain)
@@ -112,6 +120,13 @@ public class GameManager : MonoBehaviour
         currentCaught = 0;
         time = 0;
         dailyTotal = 0;
+        dailyCustomers = 0;
+        dailyFish = 0;
+        dailyTravelTime = 0;
+        dailyHit = 0;
+        dailyMiss = 0;
+        dailyUpgrades = 0;
+
         saveSystem.Save();
         saveSystem.SaveDay(day);
         warned = false;
@@ -128,9 +143,14 @@ public class GameManager : MonoBehaviour
         currentCaught = 0;
 
         if (itemsLevel[3] < 5)
-            dayClock += (20 - (itemsLevel[3] * 4)) * location;
+        {
+            int timeAdvanced = (20 - (itemsLevel[3] * 4)) * location;
+            dayClock += timeAdvanced;
+            dailyTravelTime += timeAdvanced;
+        }
 
         if (!goingOut) location = 0;
+        RestockFish();
 
         saveSystem.Save();
 
@@ -138,13 +158,6 @@ public class GameManager : MonoBehaviour
 
         if (goingOut && customerSpawner != null)
         {
-            foreach (var cust in customerSpawner.customers)
-            {
-                foreach (var fish in cust.GetComponent<Customer>().fishBuying)
-                {
-                    fishInventory.Add(fish);
-                }
-            }
             SceneManager.LoadScene("Boat");
         }
         else if (!goingOut)
@@ -201,6 +214,12 @@ public class GameManager : MonoBehaviour
         }
         time = loadedData.time;
         dailyTotal = loadedData.dailyTotal;
+        dailyCustomers = loadedData.dailyCustomers;
+        dailyFish = loadedData.dailyFish;
+        dailyTravelTime = loadedData.dailyTravelTime;
+        dailyHit = loadedData.dailyHit;
+        dailyMiss = loadedData.dailyMiss;
+        dailyUpgrades = loadedData.dailyUpgrades;
     }
     public void LoadDayData(int day)
     {
@@ -223,9 +242,14 @@ public class GameManager : MonoBehaviour
         }
         time = loadedData.time;
         dailyTotal = loadedData.dailyTotal;
+        dailyCustomers = loadedData.dailyCustomers;
+        dailyFish = loadedData.dailyFish;
+        dailyTravelTime = loadedData.dailyTravelTime;
+        dailyHit = loadedData.dailyHit;
+        dailyMiss = loadedData.dailyMiss;
+        dailyUpgrades = loadedData.dailyUpgrades;
     }
-
-    private void OnApplicationQuit()
+    public void RestockFish()
     {
         if (customerSpawner != null)
         {
@@ -234,6 +258,12 @@ public class GameManager : MonoBehaviour
                 fishInventory = fishInventory.Union(customer.GetComponent<Customer>().fishBuying).ToList<Vector2>();
             }
         }
+    }
+
+    private void OnApplicationQuit()
+    {
+        RestockFish();
+
         if (SceneManager.GetActiveScene().name != "Title Screen")
             saveSystem.Save();
     }

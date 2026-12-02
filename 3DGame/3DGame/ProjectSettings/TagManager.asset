@@ -21,6 +21,7 @@ TagManager:
   - ConfirmMenuBG
   - Storage Box
   - Cooler
+  - Creak
   layers:
   - Default
   - TransparentFX

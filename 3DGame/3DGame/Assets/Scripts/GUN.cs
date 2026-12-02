@@ -460,11 +460,15 @@ public class GUN : MonoBehaviour
         fish.GetComponent<FishBehavior>().AILevel = 3;
 
         reelButtonBuffer = 3;
+
+        gameManager.dailyHit++;
     }
     private void MissFish()
     {
         if (fish != null && fish.GetComponent<FishBehavior>().AILevel != 2) 
             fish.GetComponent<FishBehavior>().AILevel = 1;
+
+        gameManager.dailyMiss++;
     }
     void catchFish()
     {
@@ -472,6 +476,8 @@ public class GUN : MonoBehaviour
         audioManager.PlayAudio(14);
         audioManager.PlayAudioNormal(16);
         audioManager.StopAudio(17);
+
+        gameManager.dailyFish++;
 
         Destroy(rippleSpawner);
         Animator handAncAnim = hand.GetComponent<Animator>();

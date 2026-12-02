@@ -681,7 +681,9 @@ MonoBehaviour:
   walking: 0
   facingPlayer: 0
   leaving: 0
-  walkingSpeed: 0.02
+  walkingSpeed: 2.5
+  lookedAtPlayer: 0
+  mainSpawner: {fileID: 0}
 --- !u!1 &3446304021194592316
 GameObject:
   m_ObjectHideFlags: 0

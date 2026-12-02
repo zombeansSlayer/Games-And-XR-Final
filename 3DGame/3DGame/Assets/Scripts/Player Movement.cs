@@ -168,6 +168,10 @@ public class PlayerMovement : MonoBehaviour
         {
             gun.atWheel = true;
         }
+        if (other.tag == "Creak")
+        {
+            audioManager.PlayAudio(UnityEngine.Random.Range(8, 11));
+        }
     }
     private void OnTriggerExit(Collider other)
     {

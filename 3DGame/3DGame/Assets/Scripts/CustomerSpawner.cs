@@ -18,6 +18,8 @@ public class CustomerSpawner : MonoBehaviour
 
     public TextMeshPro RegisterResult;
 
+    public PlayerMarketManagement marketManagement;
+
     private void Awake()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
@@ -35,16 +37,12 @@ public class CustomerSpawner : MonoBehaviour
             SpawnCustomer();
             customerSpawnCooldown = 20 - (gameManager.itemsLevel[0] * 4);
         }
-
-        if (customers.Count > 0 && customers[0].GetComponent<Customer>().facingPlayer && customers[0].GetComponent<Customer>().posToMoveTowards == customers[0].transform.position)
-            RegisterResult.text = $"${customers[0].GetComponent<Customer>().totalFishCost:.00}";
-        else
-            RegisterResult.text = string.Empty;
     }
     public void SpawnCustomer()
     {
         GameObject spawnedCustomer = Instantiate(customerPrefab, new Vector3(frontOfLinePosition.position.x + (customerSpacing * customers.Count) + 8f, frontOfLinePosition.position.y, frontOfLinePosition.position.z), Quaternion.identity);
         customers.Add(spawnedCustomer);
+        spawnedCustomer.GetComponent<Customer>().mainSpawner = this;
         UpdateLine();
     }
     public void UpdateLine()
@@ -58,5 +56,12 @@ public class CustomerSpawner : MonoBehaviour
             customers[i].GetComponent<Customer>().walking = true;
             customers[0].GetComponent<Customer>().facingPlayer = true;
         }
+    }
+
+    public void CustomerReachesFront()
+    {
+        RegisterResult.text = $"${customers[0].GetComponent<Customer>().totalFishCost:.00}";
+        marketManagement.UpdateFishDisplay();
+        marketManagement.interactText.text = "";
     }
 }

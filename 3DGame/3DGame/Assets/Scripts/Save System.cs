@@ -49,6 +49,12 @@ public class SaveSystem : MonoBehaviour
                 customerCount = customersStore.Count,
                 time = gameManager.time,
                 dailyTotal = gameManager.dailyTotal,
+                dailyCustomers = gameManager.dailyCustomers,
+                dailyFish = gameManager.dailyFish,
+                dailyTravelTime = gameManager.dailyTravelTime,
+                dailyHit = gameManager.dailyHit,
+                dailyMiss = gameManager.dailyMiss,
+                dailyUpgrades = gameManager.dailyUpgrades,
             });
 
             Directory.CreateDirectory(Application.persistentDataPath + "/TMSSaves/");
@@ -109,6 +115,12 @@ public class SaveSystem : MonoBehaviour
                 customerCount = customersStore.Count,
                 time = gameManager.time,
                 dailyTotal = gameManager.dailyTotal,
+                dailyCustomers = gameManager.dailyCustomers,
+                dailyFish = gameManager.dailyFish,
+                dailyTravelTime = gameManager.dailyTravelTime,
+                dailyHit = gameManager.dailyHit,
+                dailyMiss = gameManager.dailyMiss,
+                dailyUpgrades = gameManager.dailyUpgrades,
             });
 
             Directory.CreateDirectory(Application.persistentDataPath + "/TMSSaves/");

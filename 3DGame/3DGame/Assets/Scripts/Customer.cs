@@ -22,6 +22,9 @@ public class Customer : MonoBehaviour
     public bool leaving;
     [SerializeField] private float walkingSpeed;
 
+    [HideInInspector] public bool lookedAtPlayer;
+    [HideInInspector] public CustomerSpawner mainSpawner;
+
     void Start()
     {
         customerColor = possibleColors[UnityEngine.Random.Range(0, possibleColors.Count)];
@@ -30,13 +33,15 @@ public class Customer : MonoBehaviour
         //customerMaterial.color = customerColor;
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
 
-        PickAllFish();
     }
 
     private void Update()
     {
+        if (gameManager.paused)
+            return;
+
         if (walking)
-            transform.position = Vector3.MoveTowards(transform.position, posToMoveTowards, walkingSpeed);
+            transform.position = Vector3.MoveTowards(transform.position, posToMoveTowards, walkingSpeed * Time.deltaTime);
 
         if (transform.position == posToMoveTowards)
         {
@@ -49,6 +54,18 @@ public class Customer : MonoBehaviour
             if (facingPlayer)
             {
                 transform.LookAt(GameObject.FindWithTag("Player").transform);
+                if (!lookedAtPlayer)
+                {
+                    if (mainSpawner != null)
+                    {
+                        PickAllFish();
+                        mainSpawner.CustomerReachesFront();
+                    }
+                    else
+                        Debug.LogWarning("how");
+
+                    lookedAtPlayer = true;
+                }
             }
         }
         else

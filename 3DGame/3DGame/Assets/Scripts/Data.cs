@@ -22,4 +22,10 @@ public class Data
     public int customerCount;
     public float time;
     public float dailyTotal;
+    public int dailyCustomers;
+    public int dailyFish;
+    public int dailyTravelTime;
+    public int dailyHit;
+    public int dailyMiss;
+    public int dailyUpgrades;
 }

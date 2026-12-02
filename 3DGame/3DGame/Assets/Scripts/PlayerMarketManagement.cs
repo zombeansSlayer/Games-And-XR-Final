@@ -10,9 +10,13 @@ public class PlayerMarketManagement : MonoBehaviour
     public TextMeshProUGUI interactText;
     public GameObject interactGraphic;
     public GameObject fishHoldingGraphic;
+    public GameObject storageBox;
+    public GameObject stiffFishPrefab;
     public float maxInteractDistance;
     public LayerMask interactableLayer;
     public Vector2 fishHolding;
+
+    public List<GameObject> stiffFish = new List<GameObject>();
 
     public List<TextMeshProUGUI> upgradeCostText = new List<TextMeshProUGUI> { };
 
@@ -24,6 +28,8 @@ public class PlayerMarketManagement : MonoBehaviour
 
     private bool usingController;
 
+    private float displayCash;
+
     private GameManager gameManager;
     private ControlsManager controlsManager;
     private AudioManager audioManager;
@@ -34,8 +40,12 @@ public class PlayerMarketManagement : MonoBehaviour
         controlsManager = GameObject.FindWithTag("Controls Manager").GetComponent<ControlsManager>();
         audioManager = GameObject.FindWithTag("Audio Manager").GetComponent<AudioManager>();
 
+        displayCash = gameManager.totalCash;
+        valueUI[0].text = $"${displayCash:.00}";
+
         UpdateCostNumbers();
         UpdateValueNumbers();
+        UpdateFishDisplay();
     }
 
     void Update()
@@ -67,7 +77,8 @@ public class PlayerMarketManagement : MonoBehaviour
                 {
                     foreach (GameObject customer in customers.customers)
                     {
-                        storageStorage += customer.GetComponent<Customer>().fishBuying.Count;
+                        if (!customer.GetComponent<Customer>().lookedAtPlayer)
+                            storageStorage += customer.GetComponent<Customer>().fishBuying.Count;
                     }
                 }
 
@@ -77,7 +88,7 @@ public class PlayerMarketManagement : MonoBehaviour
                     interactText.text += $" ({storageStorage})";
             }
 
-            if (controlsManager.interact.WasPressedThisFrame())
+            if (controlsManager.interact.WasPressedThisFrame() && !Cursor.visible)
             {
                 interactText.text = "";
                 interactable.onInteract.Invoke();
@@ -88,6 +99,19 @@ public class PlayerMarketManagement : MonoBehaviour
             interactGraphic.SetActive(false);
             interactText.text = "";
         }
+
+        if (displayCash != gameManager.totalCash)
+        {
+            displayCash = (Mathf.MoveTowards(displayCash, gameManager.totalCash, 0.2f));
+            valueUI[0].text = $"${displayCash:.00}";
+        }
+
+        if (fishHolding != Vector2.zero && !audioManager.sounds[5].isPlaying)
+        {
+            audioManager.PlayAudio(5);
+        }
+
+        //valueUI[0].text = $"${MathF.Floor(gameManager.totalCash)}.{((int)(gameManager.totalCash * 100) % 100):D2}";
     }
 
     public void RegisterInteract(string noCustomerText)
@@ -105,6 +129,8 @@ public class PlayerMarketManagement : MonoBehaviour
             gameManager.fishInventory.Remove(fish);
         }
 
+        gameManager.dailyCustomers++;
+
         Customer customerScript = customers.customers[0].GetComponent<Customer>();
 
         customerScript.facingPlayer = false;
@@ -115,6 +141,7 @@ public class PlayerMarketManagement : MonoBehaviour
         audioManager.PlayAudio(3);
 
         customers.customers.RemoveAt(0);
+        customers.RegisterResult.text = string.Empty;
         customers.UpdateLine();
     }
     public void TakeFishFromCooler(string noFishText)
@@ -138,6 +165,9 @@ public class PlayerMarketManagement : MonoBehaviour
         fishHoldingGraphic.SetActive(true);
         fishHoldingGraphic.transform.localScale = Vector3.one * 5;
         fishHoldingGraphic.transform.localScale *= fishHolding.x;
+
+        audioManager.PlayAudio(4);
+        audioManager.PlayAudio(6);
     }
     public void PutFishOnDisplay(string noFishText)
     {
@@ -152,6 +182,12 @@ public class PlayerMarketManagement : MonoBehaviour
         fishHolding = Vector2.zero;
 
         fishHoldingGraphic.SetActive(false);
+
+        UpdateFishDisplay();
+
+        audioManager.StopAudio(4);
+        audioManager.StopAudio(5);
+        audioManager.PlayAudio(7);
     }
 
     public void UpdateCostNumbers()
@@ -179,7 +215,6 @@ public class PlayerMarketManagement : MonoBehaviour
 
     public void UpdateValueNumbers()
     {
-        valueUI[0].text = $"${MathF.Floor(gameManager.totalCash)}.{((int)(gameManager.totalCash * 100) % 100):D2}";
 
         int totalFish = gameManager.fishInventory.Count;
         foreach (var customer in customers.customers)
@@ -189,5 +224,32 @@ public class PlayerMarketManagement : MonoBehaviour
             }
         }
         valueUI[1].text = $"Fish in Stock: {totalFish}";
+    }
+
+    public void UpdateFishDisplay()
+    {
+        foreach (GameObject fish in stiffFish)
+        {
+            Destroy(fish);
+        }
+
+        List<Transform> allDisplayFish = new List<Transform>();
+        foreach (Transform fish in storageBox.transform)
+        {
+            allDisplayFish.Add(fish);
+        }
+
+        for (int i = 0; i < gameManager.fishInventory.Count; i++)
+        {
+            if (i <= allDisplayFish.Count)
+            {
+                stiffFish.Add(Instantiate(stiffFishPrefab, allDisplayFish[i].position, Quaternion.Euler(allDisplayFish[i].eulerAngles)));
+            }
+        }
+    }
+
+    public void restockFish()
+    {
+        gameManager.RestockFish();
     }
 }
