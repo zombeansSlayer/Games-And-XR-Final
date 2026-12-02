@@ -19,6 +19,8 @@ TagManager:
   - InputUI
   - InputUICT
   - ConfirmMenuBG
+  - Storage Box
+  - Cooler
   layers:
   - Default
   - TransparentFX

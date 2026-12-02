@@ -59,7 +59,7 @@ public class AudioManager : MonoBehaviour
             PlayAudio(chosenSound);
             ambientNoiseTimer = Random.Range(20.0f, 60.0f);
 
-            if (chosenSound == 0)
+            if (chosenSound == 0 && waveCrashAnimator != null)
                 waveCrashAnimator.SetTrigger("Splash");
 
         }

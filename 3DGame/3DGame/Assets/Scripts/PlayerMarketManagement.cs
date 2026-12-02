@@ -26,11 +26,13 @@ public class PlayerMarketManagement : MonoBehaviour
 
     private GameManager gameManager;
     private ControlsManager controlsManager;
+    private AudioManager audioManager;
 
     private void Start()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
         controlsManager = GameObject.FindWithTag("Controls Manager").GetComponent<ControlsManager>();
+        audioManager = GameObject.FindWithTag("Audio Manager").GetComponent<AudioManager>();
 
         UpdateCostNumbers();
         UpdateValueNumbers();
@@ -53,11 +55,31 @@ public class PlayerMarketManagement : MonoBehaviour
             }
 
             interactGraphic.SetActive(true);
-            if (interactText.text == "") 
+            if (interactText.text == "")
+            {
                 interactText.text = interactable.interactableFlavorText;
+                int coolerStorage = gameManager.cooler.Count;
+                if (fishHolding != Vector2.zero)
+                    coolerStorage--;
+
+                int storageStorage = gameManager.fishInventory.Count;
+                if (customers != null)
+                {
+                    foreach (GameObject customer in customers.customers)
+                    {
+                        storageStorage += customer.GetComponent<Customer>().fishBuying.Count;
+                    }
+                }
+
+                if (interactable.gameObject.tag == "Cooler")
+                    interactText.text += $" ({coolerStorage})";
+                else if (interactable.gameObject.tag == "Storage Box")
+                    interactText.text += $" ({storageStorage})";
+            }
 
             if (controlsManager.interact.WasPressedThisFrame())
             {
+                interactText.text = "";
                 interactable.onInteract.Invoke();
             }
         }
@@ -86,9 +108,11 @@ public class PlayerMarketManagement : MonoBehaviour
         Customer customerScript = customers.customers[0].GetComponent<Customer>();
 
         customerScript.facingPlayer = false;
-        customerScript.posToMoveTowards = new Vector3(-20, 1.752f, 10);
+        customerScript.posToMoveTowards = new Vector3(-20, 1.752f, 5);
         customerScript.walking = true;
         customerScript.leaving = true;
+
+        audioManager.PlayAudio(3);
 
         customers.customers.RemoveAt(0);
         customers.UpdateLine();

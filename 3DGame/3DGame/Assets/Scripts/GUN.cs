@@ -188,7 +188,7 @@ public class GUN : MonoBehaviour
                     reelButton.RemoveAt(i);
                 }
             }
-            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 2f) + 1f);
+            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1]) + 1f);
 
             spearProjectile.transform.position = fish.transform.position;
 
