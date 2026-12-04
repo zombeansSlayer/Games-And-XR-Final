@@ -24,18 +24,21 @@ public class CustomerSpawner : MonoBehaviour
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
         gameManager.customerSpawner = this;
-        customerSpawnCooldown = 20 - (gameManager.itemsLevel[0] * 4);
+    }
+    private void Start()
+    {
+        customerSpawnCooldown = 24;
     }
     private void Update()
     {
         if (gameManager.paused)
             return;
 
-        customerSpawnCooldown -= Time.deltaTime * (((Math.Pow(2, gameManager.itemsLevel[0]).ConvertTo<float>() - 1) / 2) + 1);
+        customerSpawnCooldown -= Time.deltaTime;
         if (customerSpawnCooldown <= 0 && gameManager.fishInventory.Count > 0)
         {
             SpawnCustomer();
-            customerSpawnCooldown = 20 - (gameManager.itemsLevel[0] * 4);
+            customerSpawnCooldown = 24;
         }
     }
     public void SpawnCustomer()

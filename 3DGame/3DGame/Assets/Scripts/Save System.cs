@@ -13,8 +13,6 @@ public class SaveSystem : MonoBehaviour
     private void Awake()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
-
-        gameManager.saveSystem = this;
     }
 
     public void Save()

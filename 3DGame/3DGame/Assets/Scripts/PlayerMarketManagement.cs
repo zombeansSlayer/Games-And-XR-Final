@@ -11,12 +11,16 @@ public class PlayerMarketManagement : MonoBehaviour
     public GameObject interactGraphic;
     public GameObject fishHoldingGraphic;
     public GameObject storageBox;
+    public GameObject registerFishGraphics;
     public GameObject stiffFishPrefab;
     public float maxInteractDistance;
     public LayerMask interactableLayer;
     public Vector2 fishHolding;
 
+    public GameObject cthulhu;
+
     public List<GameObject> stiffFish = new List<GameObject>();
+    public List<GameObject> registerFish = new List<GameObject>();
 
     public List<TextMeshProUGUI> upgradeCostText = new List<TextMeshProUGUI> { };
 
@@ -42,6 +46,17 @@ public class PlayerMarketManagement : MonoBehaviour
 
         displayCash = gameManager.totalCash;
         valueUI[0].text = $"${displayCash:.00}";
+
+        foreach (Transform fish in registerFishGraphics.transform)
+        {
+            registerFish.Add(fish.gameObject);
+            fish.gameObject.SetActive(false);
+        }
+
+        if (gameManager.day > 7)
+            cthulhu.SetActive(true);
+        else
+            cthulhu.SetActive(false);
 
         UpdateCostNumbers();
         UpdateValueNumbers();
@@ -116,7 +131,7 @@ public class PlayerMarketManagement : MonoBehaviour
 
     public void RegisterInteract(string noCustomerText)
     {
-        if (customers.customers.Count < 1)
+        if (customers.customers.Count == 0 || !customers.customers[0].GetComponent<Customer>().lookedAtPlayer)
         {
             interactText.text = noCustomerText;
             return;
@@ -141,6 +156,7 @@ public class PlayerMarketManagement : MonoBehaviour
         audioManager.PlayAudio(3);
 
         customers.customers.RemoveAt(0);
+        UpdateFishDisplay();
         customers.RegisterResult.text = string.Empty;
         customers.UpdateLine();
     }
@@ -201,7 +217,7 @@ public class PlayerMarketManagement : MonoBehaviour
             }
             else
             {
-                button.text = $"${(Math.Pow(gameManager.itemsLevel[i] + 1, 2) * 50)}";
+                button.text = $"${(Math.Pow(gameManager.itemsLevel[i] + 1, 2) * 100)}";
             }
             i++;
         }
@@ -244,6 +260,19 @@ public class PlayerMarketManagement : MonoBehaviour
             if (i <= allDisplayFish.Count)
             {
                 stiffFish.Add(Instantiate(stiffFishPrefab, allDisplayFish[i].position, Quaternion.Euler(allDisplayFish[i].eulerAngles)));
+            }
+        }
+
+        foreach (GameObject fish in registerFish)
+        {
+            fish.SetActive(false);
+        }
+
+        if (customers.customers.Count > 0)
+        {
+            for (int i = 0; i < customers.customers[0].GetComponent<Customer>().fishBuying.Count; i++)
+            {
+                registerFish[i].SetActive(true);
             }
         }
     }

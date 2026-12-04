@@ -92,7 +92,7 @@ public class Customer : MonoBehaviour
         {
             if (gameManager.fishInventory.Count < 1)
                 break;
-            if (UnityEngine.Random.Range(1, 101) <= 20)
+            if (UnityEngine.Random.Range(1, 101) <= 50)
                 TakeFish();
         }
 

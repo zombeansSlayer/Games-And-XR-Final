@@ -51,12 +51,13 @@ public class GameManager : MonoBehaviour
         if (GameObject.FindGameObjectsWithTag("Game Manager").Length > 1)
             Destroy(gameObject);
         DontDestroyOnLoad(gameObject);
+
+        saveSystem = GameObject.FindWithTag("SaveSystem").GetComponent<SaveSystem>();
+        LoadData();
     }
 
     void Start()
     {
-        LoadData();
-
         if (FOVVariable <= 0)
             FOVVariable = 60;
         if (lookSpeed <= 0)
@@ -103,13 +104,15 @@ public class GameManager : MonoBehaviour
 
     public void Upgrade(int itemToUpgrade)
     {
-        if ((totalCash >= Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 50) && !((itemToUpgrade == 1 || itemToUpgrade == 3) && itemsLevel[itemToUpgrade] >= 5))
+        if ((totalCash >= Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 100) && !((itemToUpgrade == 0 || itemToUpgrade == 3) && itemsLevel[itemToUpgrade] >= 5))
         {
-            totalCash -= (Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 50).ConvertTo<float>();
+            totalCash -= (Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 100).ConvertTo<float>();
             itemsLevel[itemToUpgrade]++;
-        }
 
-        dailyUpgrades++;
+            GameObject.FindWithTag("Audio Manager").GetComponent<AudioManager>().PlayAudio(3);
+
+            dailyUpgrades++;
+        }
     }
 
     public void NewDay(bool goingToMain)

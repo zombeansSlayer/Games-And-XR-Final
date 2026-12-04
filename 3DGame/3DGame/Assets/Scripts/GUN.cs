@@ -76,6 +76,13 @@ public class GUN : MonoBehaviour
         zoomVariable = gameManager.FOVVariable - 20;
 
         gunAnim = gameObject.GetComponent<Animator>();
+
+        if (gameManager.location <= 0)
+        {
+            gameManager.location = 1;
+        }
+
+        caught = gameManager.currentCaught;
     }
 
     private void Update()
@@ -188,9 +195,10 @@ public class GUN : MonoBehaviour
                     reelButton.RemoveAt(i);
                 }
             }
-            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1]) + 1f);
+            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 2) + 1f);
 
-            spearProjectile.transform.position = fish.transform.position;
+            if (spearProjectile != null)
+                spearProjectile.transform.position = fish.transform.position;
 
             float lastFrameReelTimer = reelTimer;
             reelTimer -= Time.deltaTime;
@@ -283,6 +291,7 @@ public class GUN : MonoBehaviour
                     audioManager.PauseAudio(9);
                     audioManager.PlayAudio(10);
                     audioManager.PlayAudio(11);
+                    audioManager.ChangeAudioVolume(17, 0.3f);
                     handAncAnim.enabled = true;
                     handAncAnim.SetTrigger("Let Go Start");
                     handAnim.SetTrigger("Release");
@@ -475,6 +484,7 @@ public class GUN : MonoBehaviour
         audioManager.PlayAudio(13);
         audioManager.PlayAudio(14);
         audioManager.PlayAudioNormal(16);
+        audioManager.ChangeAudioVolume(17, 0.3f);
         audioManager.StopAudio(17);
 
         gameManager.dailyFish++;
