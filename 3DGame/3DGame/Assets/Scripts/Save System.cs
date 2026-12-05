@@ -13,6 +13,8 @@ public class SaveSystem : MonoBehaviour
     private void Awake()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
+
+        gameManager.saveSystem = this;
     }
 
     public void Save()
@@ -26,13 +28,21 @@ public class SaveSystem : MonoBehaviour
             if (gameManager.customerSpawner != null)
                 customersStore = gameManager.customerSpawner.customers;
 
+            float LS = gameManager.lookSpeed;
+            float FV = gameManager.FOVVariable;
+
+            if (LS == 0)
+                LS = 0.25f;
+            if (FV == 0)
+                FV = 60;
+
             json = JsonUtility.ToJson(new Data
             {
                 masterVol = gameManager.masterVol,
                 sfxVol = gameManager.sfxVol,
                 ambientVol = gameManager.ambientVol,
-                FOV = gameManager.FOVVariable,
-                lookSpeed = gameManager.lookSpeed,
+                FOV = FV,
+                lookSpeed = LS,
                 fullScreen = Screen.fullScreen,
                 controlDisplays = gameManager.controlDisplays,
 
@@ -92,13 +102,21 @@ public class SaveSystem : MonoBehaviour
             if (gameManager.customerSpawner != null)
                 customersStore = gameManager.customerSpawner.customers;
 
+            float LS = gameManager.lookSpeed;
+            float FV = gameManager.FOVVariable;
+
+            if (LS == 0)
+                LS = 0.25f;
+            if (FV == 0)
+                FV = 60;
+
             json = JsonUtility.ToJson(new Data
             {
                 masterVol = gameManager.masterVol,
                 sfxVol = gameManager.sfxVol,
                 ambientVol = gameManager.ambientVol,
-                FOV = gameManager.FOVVariable,
-                lookSpeed = gameManager.lookSpeed,
+                FOV = FV,
+                lookSpeed = LS,
                 fullScreen = Screen.fullScreen,
                 controlDisplays = gameManager.controlDisplays,
 
@@ -124,7 +142,7 @@ public class SaveSystem : MonoBehaviour
             Directory.CreateDirectory(Application.persistentDataPath + "/TMSSaves/");
             File.WriteAllText(Application.persistentDataPath + $"/TMSSaves/day{day}.fish", json);
 
-            for (int i = day + 1; i < 8; i++)
+            for (int i = day + 1; i <= 8; i++)
             {
                 if (File.Exists(Application.persistentDataPath + $"/TMSSaves/day{i}.fish"))
                     File.Delete(Application.persistentDataPath + $"/TMSSaves/day{i}.fish");

@@ -16,7 +16,7 @@ public class EndScreen : MonoBehaviour
             child.gameObject.SetActive(true);
         }
         gameObject.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = $"DAY {gameManager.day} COMPLETED!\n";
-        gameObject.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text = $"Money made today: {gameManager.dailyTotal:.00}\n" +
+        gameObject.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text = $"Money made today: {gameManager.dailyTotal:0.00}\n" +
             $"Customers sold to today: {gameManager.dailyCustomers}\n" +
             $"Fish Caught: {gameManager.dailyFish}\n" +
             $"Time spent travelling: {gameManager.dailyTravelTime} minutes\n" +

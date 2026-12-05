@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System;
 using Unity.VisualScripting;
 using TMPro;
+using UnityEngine.Audio;
 
 public class Customer : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class Customer : MonoBehaviour
     [HideInInspector] public bool lookedAtPlayer;
     [HideInInspector] public CustomerSpawner mainSpawner;
 
+    public AudioSource walkingSFX;
+
     void Start()
     {
         customerColor = possibleColors[UnityEngine.Random.Range(0, possibleColors.Count)];
@@ -33,6 +36,8 @@ public class Customer : MonoBehaviour
         //customerMaterial.color = customerColor;
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
 
+        if (walkingSFX == null)
+            walkingSFX = gameObject.GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -59,6 +64,7 @@ public class Customer : MonoBehaviour
                     if (mainSpawner != null)
                     {
                         PickAllFish();
+                        walkingSFX.Stop();
                         mainSpawner.CustomerReachesFront();
                     }
                     else
@@ -88,11 +94,11 @@ public class Customer : MonoBehaviour
 
         TakeFish();
 
-        for (int i = 0; i < gameManager.itemsLevel[0] + 1; i++)
+        for (int i = 0; i < gameManager.itemsLevel[0]; i++)
         {
             if (gameManager.fishInventory.Count < 1)
                 break;
-            if (UnityEngine.Random.Range(1, 101) <= 50)
+            if (UnityEngine.Random.Range(1, 101) <= 75)
                 TakeFish();
         }
 

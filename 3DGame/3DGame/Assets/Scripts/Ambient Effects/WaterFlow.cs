@@ -17,7 +17,7 @@ public class WaterFlow : MonoBehaviour
             transform.localEulerAngles = new Vector3(0, Random.Range(0, 360), 0);
 
         baseSpeed = waterSpeed;
-        waterSpeedTarget = Random.Range(0, 2f) * baseSpeed;
+        waterSpeedTarget = Random.Range(0.1f, 2f) * baseSpeed;
     }
     void Update()
     {

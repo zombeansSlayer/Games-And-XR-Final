@@ -41,11 +41,11 @@ public class MainMenu : MonoBehaviour
             saveStateButtons.Add(Instantiate(saveStateButtonPrefab, Buttons.transform));
             saveStateButtons[0].GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
 
-            saveStateButtons[0].transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = "Auto";
+            saveStateButtons[0].transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text = "Auto";
 
             Data loadedData = gameManager.saveSystem.Load();
 
-            saveStateButtons[0].transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text = InterpretData(loadedData);
+            saveStateButtons[0].transform.GetChild(2).gameObject.GetComponent<TextMeshProUGUI>().text = InterpretData(loadedData);
             saveStateButtons[0].GetComponent<SaveStateButton>().state = -1;
             saveStateButtons[0].GetComponent<SaveStateButton>().confirmationMenu = ConfirmMenu;
         }
@@ -54,16 +54,17 @@ public class MainMenu : MonoBehaviour
         {
             if (File.Exists(Application.persistentDataPath + $"/TMSSaves/day{i}.fish"))
             {
-                saveStateButtons.Add(Instantiate(saveStateButtonPrefab, Buttons.transform));
-                saveStateButtons[i].GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                GameObject newButton = Instantiate(saveStateButtonPrefab, Buttons.transform);
+                saveStateButtons.Add(newButton);
+                newButton.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
 
-                saveStateButtons[i].transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = $"day {i}";
+                newButton.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text = $"day {i}";
 
                 Data loadedData = gameManager.saveSystem.LoadDay(i);
 
-                saveStateButtons[i].transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text = InterpretData(loadedData);
-                saveStateButtons[i].GetComponent<SaveStateButton>().state = i;
-                saveStateButtons[i].GetComponent<SaveStateButton>().confirmationMenu = ConfirmMenu;
+                newButton.transform.GetChild(2).gameObject.GetComponent<TextMeshProUGUI>().text = InterpretData(loadedData);
+                newButton.GetComponent<SaveStateButton>().state = i;
+                newButton.GetComponent<SaveStateButton>().confirmationMenu = ConfirmMenu;
             }
         }
 
@@ -71,7 +72,7 @@ public class MainMenu : MonoBehaviour
 
         GameObject currentButton = saveStateButtons[saveStateButtons.Count - 1];
         currentButton.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-        currentButton.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text = "New Game";
+        currentButton.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>().text = "New Game";
 
         currentButton.GetComponent<SaveStateButton>().state = 0;
         currentButton.GetComponent<SaveStateButton>().confirmationMenu = ConfirmMenu;
@@ -127,6 +128,7 @@ public class MainMenu : MonoBehaviour
             gameManager.itemsLevel = new List<int> { 0, 0, 0, 0 };
             gameManager.totalCash = 0;
             gameManager.fishInventory.Clear();
+            gameManager.cooler.Clear();
             gameManager.dailyTotal = 0;
             gameManager.saveDataAtGunpoint = false;
 
@@ -201,7 +203,7 @@ public class MainMenu : MonoBehaviour
                 break;
         }
 
-        return $"${loadedData.totalCash:.00}\n" +
+        return $"${loadedData.totalCash:0.00}\n" +
                 $"{loadedData.fishInventory.Count} fish\n\n" +
                 $"{clock}\n" +
                 $"{locationName}\n\n" +

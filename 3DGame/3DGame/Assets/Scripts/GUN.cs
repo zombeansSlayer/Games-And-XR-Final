@@ -195,7 +195,7 @@ public class GUN : MonoBehaviour
                     reelButton.RemoveAt(i);
                 }
             }
-            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 2) + 1f);
+            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 2f) + 1f);
 
             if (spearProjectile != null)
                 spearProjectile.transform.position = fish.transform.position;
@@ -500,7 +500,7 @@ public class GUN : MonoBehaviour
         float lbs = fish.GetComponent<FishBehavior>().sizeModifier;
 
         caughtScreen = Instantiate(caughtScreenPrefab, GameObject.Find("Canvas").transform);
-        caughtScreen.transform.GetChild(3).gameObject.GetComponent<TextMeshProUGUI>().text = new string($"Size: {(lbs * 5):0.000} lbs");
+        caughtScreen.transform.GetChild(3).gameObject.GetComponent<TextMeshProUGUI>().text = new string($"Size: {(lbs * 5):0.00} lbs");
 
         if (!gameManager.controlDisplays)
             caughtScreen.transform.GetChild(2).gameObject.SetActive(false);

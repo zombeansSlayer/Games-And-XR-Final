@@ -27,7 +27,12 @@ public class CustomerSpawner : MonoBehaviour
     }
     private void Start()
     {
-        customerSpawnCooldown = 24;
+        if (gameManager.itemsLevel[0] <= 1)
+            customerSpawnCooldown = 20;
+        else if (gameManager.itemsLevel[0] <= 3)
+            customerSpawnCooldown = 12;
+        else
+            customerSpawnCooldown = 5;
     }
     private void Update()
     {
@@ -63,7 +68,7 @@ public class CustomerSpawner : MonoBehaviour
 
     public void CustomerReachesFront()
     {
-        RegisterResult.text = $"${customers[0].GetComponent<Customer>().totalFishCost:.00}";
+        RegisterResult.text = $"${customers[0].GetComponent<Customer>().totalFishCost:0.00}";
         marketManagement.UpdateFishDisplay();
         marketManagement.interactText.text = "";
     }

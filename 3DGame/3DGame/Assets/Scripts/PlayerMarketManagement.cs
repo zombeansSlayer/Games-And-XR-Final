@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using TMPro;
 using System.Collections.Generic;
 using System;
+using UnityEngine.Audio;
 
 public class PlayerMarketManagement : MonoBehaviour
 {
@@ -44,8 +45,10 @@ public class PlayerMarketManagement : MonoBehaviour
         controlsManager = GameObject.FindWithTag("Controls Manager").GetComponent<ControlsManager>();
         audioManager = GameObject.FindWithTag("Audio Manager").GetComponent<AudioManager>();
 
+        gameManager.LoadData();
+
         displayCash = gameManager.totalCash;
-        valueUI[0].text = $"${displayCash:.00}";
+        valueUI[0].text = $"${displayCash:0.00}";
 
         foreach (Transform fish in registerFishGraphics.transform)
         {
@@ -118,7 +121,7 @@ public class PlayerMarketManagement : MonoBehaviour
         if (displayCash != gameManager.totalCash)
         {
             displayCash = (Mathf.MoveTowards(displayCash, gameManager.totalCash, 0.2f));
-            valueUI[0].text = $"${displayCash:.00}";
+            valueUI[0].text = $"${displayCash:0.00}";
         }
 
         if (fishHolding != Vector2.zero && !audioManager.sounds[5].isPlaying)
@@ -152,6 +155,7 @@ public class PlayerMarketManagement : MonoBehaviour
         customerScript.posToMoveTowards = new Vector3(-20, 1.752f, 5);
         customerScript.walking = true;
         customerScript.leaving = true;
+        customerScript.walkingSFX.Play();
 
         audioManager.PlayAudio(3);
 
@@ -179,7 +183,7 @@ public class PlayerMarketManagement : MonoBehaviour
         fishHolding = gameManager.cooler[selectedFish];
 
         fishHoldingGraphic.SetActive(true);
-        fishHoldingGraphic.transform.localScale = Vector3.one * 5;
+        fishHoldingGraphic.transform.localScale = Vector3.one * 10;
         fishHoldingGraphic.transform.localScale *= fishHolding.x;
 
         audioManager.PlayAudio(4);

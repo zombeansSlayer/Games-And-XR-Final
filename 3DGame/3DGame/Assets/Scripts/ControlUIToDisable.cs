@@ -16,6 +16,8 @@ public class ControlUIToDisable : MonoBehaviour
     private bool u; //checking for the last frame's usingController state
     private bool b; //checking for the last frame's controlDisplays state
 
+    public bool displayOnStart;
+
     void Start()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
@@ -37,7 +39,8 @@ public class ControlUIToDisable : MonoBehaviour
         else if (!usingController)
             KeyboardUI();
 
-        RedisableGraphics();
+        if (!displayOnStart)
+            RedisableGraphics();
     }
 
     void Update()

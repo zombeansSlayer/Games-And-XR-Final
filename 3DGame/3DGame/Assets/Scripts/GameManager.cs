@@ -81,7 +81,7 @@ public class GameManager : MonoBehaviour
         if (paused)
             return;
 
-        dayClock += Time.deltaTime;
+        dayClock += Time.deltaTime / 2;
         if (clock != null)
         {
             if (timeMoving)
@@ -147,7 +147,7 @@ public class GameManager : MonoBehaviour
 
         if (itemsLevel[3] < 5)
         {
-            int timeAdvanced = (20 - (itemsLevel[3] * 4)) * location;
+            int timeAdvanced = (10 - (itemsLevel[3] * 2)) * location;
             dayClock += timeAdvanced;
             dailyTravelTime += timeAdvanced;
         }
@@ -224,9 +224,9 @@ public class GameManager : MonoBehaviour
         dailyMiss = loadedData.dailyMiss;
         dailyUpgrades = loadedData.dailyUpgrades;
     }
-    public void LoadDayData(int day)
+    public void LoadDayData(int selectedDay)
     {
-        Data loadedData = saveSystem.LoadDay(day);
+        Data loadedData = saveSystem.LoadDay(selectedDay);
 
         location = loadedData.location;
         totalCash = loadedData.totalCash;
