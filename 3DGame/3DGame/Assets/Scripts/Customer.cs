@@ -51,7 +51,7 @@ public class Customer : MonoBehaviour
         if ((gameManager.fishInventory.Count == 0 && mainSpawner.customers.Count > 0 && mainSpawner.customers[0].GetComponent<Customer>().fishBuying.Count == 0) || mainSpawner.customers.Count == 0)
         {
             facingPlayer = false;
-            posToMoveTowards = new Vector3(-20, 1.752f, 5);
+            posToMoveTowards = new Vector3(-20, 2f, 12);
             walking = true;
             leaving = true;
 
@@ -89,7 +89,7 @@ public class Customer : MonoBehaviour
         }
         else
         {
-            transform.localEulerAngles = new Vector3(0, 270, 0);
+            transform.LookAt(posToMoveTowards);
         }
             anim.SetBool("Walking", walking);
     }

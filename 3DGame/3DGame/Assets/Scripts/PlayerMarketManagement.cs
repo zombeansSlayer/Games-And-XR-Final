@@ -151,7 +151,7 @@ public class PlayerMarketManagement : MonoBehaviour
         Customer customerScript = customers.customers[0].GetComponent<Customer>();
 
         customerScript.facingPlayer = false;
-        customerScript.posToMoveTowards = new Vector3(-20, 1.752f, 5);
+        customerScript.posToMoveTowards = new Vector3(-20, 2f, 12);
         customerScript.walking = true;
         customerScript.leaving = true;
         customerScript.walkingSFX.Play();

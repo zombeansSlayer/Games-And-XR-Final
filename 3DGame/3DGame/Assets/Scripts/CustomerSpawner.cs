@@ -10,6 +10,7 @@ public class CustomerSpawner : MonoBehaviour
 
     public GameObject customerPrefab;
     public Transform frontOfLinePosition;
+    public Transform spawnPosition;
     public List<GameObject> customers = new List<GameObject>();
 
     public float customerSpacing;
@@ -53,7 +54,7 @@ public class CustomerSpawner : MonoBehaviour
     }
     public void SpawnCustomer()
     {
-        GameObject spawnedCustomer = Instantiate(customerPrefab, new Vector3(frontOfLinePosition.position.x + (customerSpacing * customers.Count) + 8f, frontOfLinePosition.position.y, frontOfLinePosition.position.z), Quaternion.identity);
+        GameObject spawnedCustomer = Instantiate(customerPrefab, new Vector3(spawnPosition.position.x, spawnPosition.position.y, spawnPosition.position.z), Quaternion.identity);
         customers.Add(spawnedCustomer);
         spawnedCustomer.GetComponent<Customer>().mainSpawner = this;
         UpdateLine();
