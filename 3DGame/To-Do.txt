@@ -8,7 +8,6 @@ Challenge Menu
 Various fixes
 
 SPECIFIC:
-WAIT WHY DO THE UPGRADES NOT HAVE IMAGES TO GO WITH THEM HOW DID I FORGET THAT
 Camera Walking Anim
 Advertising should increase cash per pound, Incense should give a small multiplier to fish size & value
 Do something about the motor
