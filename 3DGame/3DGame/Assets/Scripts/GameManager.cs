@@ -85,7 +85,7 @@ public class GameManager : MonoBehaviour
         if (clock != null)
         {
             if (timeMoving)
-                time = Mathf.MoveTowards(time, dayClock, 0.15f);
+                time = Mathf.MoveTowards(time, dayClock, Mathf.Clamp(Mathf.Abs(dayClock - time), 1f, 9999999f) * Time.deltaTime * 5);
 
             if (time < 240)
                 clock.text = $"{MathF.Floor(time / 60) + 8}:{(int)(time % 60):D2} AM";
@@ -118,7 +118,6 @@ public class GameManager : MonoBehaviour
     public void NewDay(bool goingToMain)
     {
         dayClock = 0;
-        day++;
         location = 0;
         currentCaught = 0;
         time = 0;
@@ -130,10 +129,20 @@ public class GameManager : MonoBehaviour
         dailyMiss = 0;
         dailyUpgrades = 0;
 
-        saveSystem.Save();
-        saveSystem.SaveDay(day);
+        if (day < 5)
+        {
+            day++;
+            saveSystem.Save();
+            saveSystem.SaveDay(day);
+        }
+
         warned = false;
-        if (!goingToMain)
+
+        if (day == 5)
+        {
+            SceneManager.LoadScene("Game End Check");
+        }
+        else if (!goingToMain)
             SceneManager.LoadScene("Market");
         else
         {

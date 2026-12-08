@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 using System.Collections.Generic;
 using UnityEngine.UI;
 
-public class GUN : MonoBehaviour
+public class GUN : MonoBehaviour // This script was going to be a gun script, but became the manager of the boat section.
 {
     public GameObject mainCam;
     [HideInInspector] public GameObject fish;
@@ -53,7 +53,6 @@ public class GUN : MonoBehaviour
     public bool reeling;
     private float zoomVariable;
     private bool usingController;
-    bool returning = false;
     GameObject spearProjectile;
     private Animator gunAnim;
     Rigidbody spearRigidbody;
@@ -331,37 +330,40 @@ public class GUN : MonoBehaviour
 
         if (spearProjectile != null && !reeling) // Spear projectile logic
         {
+            SpearHitDetect spearHit = spearProjectile.GetComponent<SpearHitDetect>();
+
             if (spearRigidbody.linearVelocity != Vector3.zero && spearProjectile.transform.position != spearBasePos.position
-                && !returning) // The spear shooting outward
+                && !spearHit.returning) // The spear shooting outward
             {
                 spearRigidbody.linearVelocity = Vector3.MoveTowards(spearRigidbody.linearVelocity, Vector3.zero, shotSpeed * 2);
                 //Debug.Log("A");
             }
 
-            else if (spearProjectile.transform.position != spearBasePos.position && returning) // The spear returning to the gun
+            else if (spearProjectile.transform.position != spearBasePos.position && spearHit.returning) // The spear returning to the gun
             {
                 spearProjectile.transform.position = Vector3.MoveTowards(spearProjectile.transform.position, spearBasePos.position, shotSpeed);
             }
 
             else if (spearRigidbody.linearVelocity == Vector3.zero) // When the spear hits its apex without finding a fish
             {
-                returning = true;
+                spearHit.returning = true;
+                spearHit.enabled = false;
                 MissFish();
             }
 
-            if (spearProjectile.transform.position == spearBasePos.position && returning == true) // Return the spear to the gun
+            if (spearProjectile.transform.position == spearBasePos.position && spearHit.returning == true) // Return the spear to the gun
             {
                 spear.SetActive(true);
                 Destroy(spearProjectile);
-                returning = false;
+                return;
             }
 
-            if (spearProjectile.GetComponent<SpearHitDetect>().hitFish && !returning) // If the spear hits the fish
+            if (spearHit.hitFish && !spearHit.returning) // If the spear hits the fish
             {
                 HitFish();
             }
 
-            else if (spearProjectile.GetComponent<SpearHitDetect>().hitOther && !returning) // If the spear hits the boat
+            else if (spearHit.hitOther && !spearHit.returning) // If the spear hits the boat
             {
                 audioManager.PlayAudio(5);
 
@@ -375,11 +377,11 @@ public class GUN : MonoBehaviour
                 sparkParticles.GetComponent<ParticleSystem>().Emit(3);
                 Invoke("DeleteParticleSystem", 2);
 
-                returning = true;
+                spearHit.returning = true;
                 MissFish();
             }
 
-            else if (spearProjectile.GetComponent<SpearHitDetect>().hitWater && !returning && circleSplash == null) // If the spear hits the water surface
+            else if (spearHit.hitWater && !spearHit.returning && circleSplash == null) // If the spear hits the water surface
             {
                 circleSplash = Instantiate(circleSplashPrefab, new Vector3(spearProjectile.transform.position.x, 0.1f, spearProjectile.transform.position.z), Quaternion.identity);
                 audioManager.PlayAudio(13);
@@ -421,6 +423,7 @@ public class GUN : MonoBehaviour
                     {
                         reelButton.Add(Instantiate(reelButtonPrefabCT, GameObject.Find("ReelButtonLayer").transform));
                         reelButton[i].GetComponent<ReelButton>().index = i - 2;
+                        reelButton[i].GetComponent<ReelButton>().gun = this;
                     }
                 }
                 else
@@ -428,6 +431,7 @@ public class GUN : MonoBehaviour
                     for (int i = 0; i < 3; i++)
                     {
                         reelButton.Add(Instantiate(reelButtonPrefab, GameObject.Find("ReelButtonLayer").transform));
+                        reelButton[i].GetComponent<ReelButton>().gun = this;
                     }
                 }
                 reelTimer = -1f;
@@ -499,9 +503,6 @@ public class GUN : MonoBehaviour
 
         float lbs = fish.GetComponent<FishBehavior>().sizeModifier;
 
-        caughtScreen = Instantiate(caughtScreenPrefab, GameObject.Find("Canvas").transform);
-        caughtScreen.transform.GetChild(3).gameObject.GetComponent<TextMeshProUGUI>().text = new string($"Size: {(lbs * 5):0.00} lbs");
-
         if (!gameManager.controlDisplays)
             caughtScreen.transform.GetChild(2).gameObject.SetActive(false);
 
@@ -518,8 +519,10 @@ public class GUN : MonoBehaviour
         Destroy(fish);
         Destroy(spearProjectile);
         spear.SetActive(true);
-        returning = false;
         scrollGraphic.SetActive(false);
+
+        caughtScreen = Instantiate(caughtScreenPrefab, GameObject.Find("Canvas").transform);
+        caughtScreen.transform.GetChild(3).gameObject.GetComponent<TextMeshProUGUI>().text = new string($"Size: {(lbs * 5):0.00} lbs\nValue: ${lbs * moneyPerPound:0.00}");
 
         handAnim.SetTrigger("Release");
 
@@ -565,11 +568,16 @@ public class GUN : MonoBehaviour
             }
         }
         reelTimer = 0;
-        spearProjectile.GetComponent<SpearHitDetect>().hitFish = false;
-        returning = true;
+        SpearHitDetect spearHit = spearProjectile.GetComponent<SpearHitDetect>();
+        spearHit.hitFish = false;
+        spearHit.returning = true;
         scrollGraphic.SetActive(false);
 
         gameManager.CursorLock(true);
+    }
+    public void RemoveReelButton(GameObject button)
+    {
+        reelButton.Remove(button);
     }
     public void CreateHand()
     {

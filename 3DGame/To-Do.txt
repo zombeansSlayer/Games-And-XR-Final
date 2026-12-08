@@ -2,17 +2,18 @@ TO DO AFTER (whatever time remains)
 
 GENERAL:
 More Settings
-Balancing
 Various fixes
 More Fish Variants
 Challenge Menu
 Various fixes
 
 SPECIFIC:
-Customer overspawn protection
-Fish Results show how much it's worth
-reset daily stats on new game
-move cooler/fish wriggling mechanics
-balance spear gun strength
-
 WAIT WHY DO THE UPGRADES NOT HAVE IMAGES TO GO WITH THEM HOW DID I FORGET THAT
+Camera Walking Anim
+Advertising should increase cash per pound, Incense should give a small multiplier to fish size & value
+Do something about the motor
+
+Skybox color change across day (find out how easy it is)
+
+Beach environment additions
+add more feel aspects to the market section

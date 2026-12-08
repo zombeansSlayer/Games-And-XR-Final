@@ -5,6 +5,9 @@ public class SpearHitDetect : MonoBehaviour
     public bool hitFish;
     public bool hitOther;
     public bool hitWater;
+
+    public bool returning;
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Fish")
@@ -19,5 +22,8 @@ public class SpearHitDetect : MonoBehaviour
         {
             hitWater = true;
         }
+        else
+            return;
+        this.enabled = false;
     }
 }

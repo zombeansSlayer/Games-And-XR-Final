@@ -142,7 +142,7 @@ public class SaveSystem : MonoBehaviour
             Directory.CreateDirectory(Application.persistentDataPath + "/TMSSaves/");
             File.WriteAllText(Application.persistentDataPath + $"/TMSSaves/day{day}.fish", json);
 
-            for (int i = day + 1; i <= 8; i++)
+            for (int i = day + 1; i <= 5; i++)
             {
                 if (File.Exists(Application.persistentDataPath + $"/TMSSaves/day{i}.fish"))
                     File.Delete(Application.persistentDataPath + $"/TMSSaves/day{i}.fish");

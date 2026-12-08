@@ -910,6 +910,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 380560241611521166}
+        m_TargetAssemblyTypeName: ReelButton, Assembly-CSharp
+        m_MethodName: removeThis
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &380560241611521166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -925,6 +937,7 @@ MonoBehaviour:
   usingController: 1
   index: 0
   inputIndex: 0
+  gun: {fileID: 0}
 --- !u!95 &8850736421775466808
 Animator:
   serializedVersion: 7

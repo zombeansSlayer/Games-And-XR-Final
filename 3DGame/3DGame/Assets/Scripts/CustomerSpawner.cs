@@ -42,8 +42,13 @@ public class CustomerSpawner : MonoBehaviour
         customerSpawnCooldown -= Time.deltaTime;
         if (customerSpawnCooldown <= 0 && gameManager.fishInventory.Count > 0)
         {
-            SpawnCustomer();
-            customerSpawnCooldown = 24;
+            SpawnCustomer(); 
+            if (gameManager.itemsLevel[0] <= 1)
+                customerSpawnCooldown = 20;
+            else if (gameManager.itemsLevel[0] <= 3)
+                customerSpawnCooldown = 12;
+            else
+                customerSpawnCooldown = 5;
         }
     }
     public void SpawnCustomer()
