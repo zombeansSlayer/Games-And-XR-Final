@@ -119,9 +119,7 @@ public class MainMenu : MonoBehaviour
                 File.Delete(Application.persistentDataPath + $"/TMSSaves/autosave.fish");
             }
             gameManager.location = 1;
-            gameManager.FOVVariable = 60;
-            gameManager.lookSpeed = 0.2f;
-            gameManager.controlDisplays = true;
+            gameManager.currentCaught = 0;
             gameManager.day = 1;
             gameManager.dayClock = 0;
             gameManager.time = 0;
@@ -130,6 +128,12 @@ public class MainMenu : MonoBehaviour
             gameManager.fishInventory.Clear();
             gameManager.cooler.Clear();
             gameManager.dailyTotal = 0;
+            gameManager.dailyCustomers = 0;
+            gameManager.dailyFish = 0;
+            gameManager.dailyTravelTime = 0;
+            gameManager.dailyHit = 0;
+            gameManager.dailyMiss = 0;
+            gameManager.dailyUpgrades = 0;
             gameManager.saveDataAtGunpoint = false;
 
             gameManager.saveSystem.Save();

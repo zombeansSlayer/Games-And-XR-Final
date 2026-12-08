@@ -48,8 +48,19 @@ public class Customer : MonoBehaviour
         if (walking)
             transform.position = Vector3.MoveTowards(transform.position, posToMoveTowards, walkingSpeed * Time.deltaTime);
 
+        if ((gameManager.fishInventory.Count == 0 && mainSpawner.customers.Count > 0 && mainSpawner.customers[0].GetComponent<Customer>().fishBuying.Count == 0) || mainSpawner.customers.Count == 0)
+        {
+            facingPlayer = false;
+            posToMoveTowards = new Vector3(-20, 1.752f, 5);
+            walking = true;
+            leaving = true;
+
+            mainSpawner.customers.Clear();
+        }
+
         if (transform.position == posToMoveTowards)
         {
+            walkingSFX.Stop();
             walking = false;
             if (leaving)
             {
@@ -64,8 +75,10 @@ public class Customer : MonoBehaviour
                     if (mainSpawner != null)
                     {
                         PickAllFish();
-                        walkingSFX.Stop();
-                        mainSpawner.CustomerReachesFront();
+                        if (fishBuying.Count > 0)
+                        {
+                            mainSpawner.CustomerReachesFront();
+                        }
                     }
                     else
                         Debug.LogWarning("how");
@@ -91,6 +104,9 @@ public class Customer : MonoBehaviour
     public void PickAllFish()
     {
         fishToChoose = gameManager.fishInventory;
+
+        if (fishToChoose.Count == 0)
+            return;
 
         TakeFish();
 

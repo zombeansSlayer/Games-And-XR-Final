@@ -8,6 +8,10 @@ public class ReelButton : MonoBehaviour
 
     [HideInInspector] 
     public int inputIndex;
+
+    [HideInInspector]
+    public GUN gun;
+
     private void Start()
     {
         Vector2 buttonPos = Vector2.zero;
@@ -48,10 +52,14 @@ public class ReelButton : MonoBehaviour
 
     public void ClickButton()
     {
-           Destroy(gameObject);
+        Destroy(gameObject);
     }
     public void PressButton()
     {
         GetComponent<Animator>().SetTrigger("Pressed");
+    }
+    public void removeThis()
+    {
+        gun.RemoveReelButton(gameObject);
     }
 }

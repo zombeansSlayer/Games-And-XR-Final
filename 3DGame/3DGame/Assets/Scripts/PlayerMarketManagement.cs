@@ -56,7 +56,7 @@ public class PlayerMarketManagement : MonoBehaviour
             fish.gameObject.SetActive(false);
         }
 
-        if (gameManager.day > 7)
+        if (gameManager.day > 5)
             cthulhu.SetActive(true);
         else
             cthulhu.SetActive(false);
@@ -120,7 +120,7 @@ public class PlayerMarketManagement : MonoBehaviour
 
         if (displayCash != gameManager.totalCash)
         {
-            displayCash = (Mathf.MoveTowards(displayCash, gameManager.totalCash, 0.2f));
+            displayCash = Mathf.MoveTowards(displayCash, gameManager.totalCash, Mathf.Clamp(Mathf.Abs(gameManager.totalCash - displayCash), 5f, 9999999f) * Time.deltaTime * 5);
             valueUI[0].text = $"${displayCash:0.00}";
         }
 
@@ -144,7 +144,6 @@ public class PlayerMarketManagement : MonoBehaviour
         {
             gameManager.totalCash += fish.x * fish.y;
             gameManager.dailyTotal += fish.x * fish.y;
-            gameManager.fishInventory.Remove(fish);
         }
 
         gameManager.dailyCustomers++;
