@@ -14,8 +14,8 @@ public class GameManager : MonoBehaviour
     public CustomerSpawner customerSpawner;
     public SaveSystem saveSystem;
     public TextMeshProUGUI clock;
-    public List<Vector2> fishInventory = new List<Vector2>();
-    public List<Vector2> cooler = new List<Vector2>();
+    public List<Vector3> fishInventory = new List<Vector3>();
+    public List<Vector3> cooler = new List<Vector3>();
     public bool paused;
     public int currentCaught;
 
@@ -65,8 +65,9 @@ public class GameManager : MonoBehaviour
 
         if (dayClock >= 600 && !warned)
         {
-            clock.transform.parent.GetComponent<Animator>().SetTrigger("Night");
-            warned = true;
+            if (clock != null)
+                clock.transform.parent.GetComponent<Animator>().SetTrigger("Night");
+                warned = true;
         }
     }
 
@@ -267,10 +268,11 @@ public class GameManager : MonoBehaviour
         {
             foreach (GameObject customer in customerSpawner.customers)
             {
-                fishInventory = fishInventory.Union(customer.GetComponent<Customer>().fishBuying).ToList<Vector2>();
+                fishInventory =     fishInventory.Union(customer.GetComponent<Customer>().fishBuying).ToList<Vector3>();
             }
         }
     }
+
 
     private void OnApplicationQuit()
     {

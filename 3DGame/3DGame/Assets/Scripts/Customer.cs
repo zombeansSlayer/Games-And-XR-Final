@@ -13,8 +13,8 @@ public class Customer : MonoBehaviour
     public Animator anim;
     private List<Color> possibleColors = new List<Color> { Color.black, Color.blue, Color.cyan, Color.gray, Color.green, Color.magenta, Color.red, Color.white, Color.yellow};
     private GameManager gameManager;
-    public List<Vector2> fishBuying = new List<Vector2> { };
-    private List<Vector2> fishToChoose = new List<Vector2> { };
+    public List<Vector3> fishBuying = new List<Vector3> { };
+    private List<Vector3> fishToChoose = new List<Vector3> { };
     public float totalFishCost;
     public Vector3 posToMoveTowards;
 

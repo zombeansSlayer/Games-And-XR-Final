@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: b1f2582b9f4152a4e82b4a411f1c647b, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -10697,7 +10697,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 60.00006, y: 0}
+  m_AnchoredPosition: {x: 60, y: 0}
   m_SizeDelta: {x: 102, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &741838181
@@ -17594,6 +17594,60 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1708872000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1708872002}
+  - component: {fileID: 1708872001}
+  m_Layer: 0
+  m_Name: Sky
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1708872001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708872000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff42a384ff21d424287934b59520d5e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  totalGameTime: 660
+  sun: {fileID: 1235525079}
+  dayColor: {r: 0.5, g: 0.75, b: 1, a: 1}
+  sunsetColor: {r: 1, g: 0.59736323, b: 0.07843137, a: 1}
+  nightColor: {r: 0.04432177, g: 0.06423916, b: 0.3132075, a: 1}
+  sunsetStart: 0.5
+  nightStart: 0.8
+  dayIntensity: 1.2
+  sunsetIntensity: 0.7
+  nightIntensity: 0.1
+--- !u!4 &1708872002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708872000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.64728, y: 2.428, z: -1.58364}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1711049648
 GameObject:
   m_ObjectHideFlags: 0
@@ -25596,7 +25650,11 @@ MonoBehaviour:
   spear: {fileID: 4893760176660612592}
   crankAnchor: {fileID: 1541841352}
   cranchorOffset: {x: 0, y: -0.24, z: 0}
-  fishPrefab: {fileID: 3821551041761606415, guid: d83514dd86b30a144a29636c2fc5d051, type: 3}
+  fishPrefabs:
+  - {fileID: 2155325684885179442, guid: 159c58bfb67ba334c9638e21145ca767, type: 3}
+  - {fileID: 3821551041761606415, guid: d83514dd86b30a144a29636c2fc5d051, type: 3}
+  - {fileID: 5226995495966946540, guid: 6d1448ed9845ff24fa9f12ffd81a65e4, type: 3}
+  - {fileID: 850037633789705519, guid: 08098ae07d95cbd42b620c72dae37157, type: 3}
   spearPrefab: {fileID: 2576213972062815574, guid: 5a4cfe88d55895045a4072445f601086, type: 3}
   reelButtonPrefab: {fileID: 7162047107731860652, guid: 685dcc5eb18c81c4790cdc754e0fef64, type: 3}
   reelButtonPrefabCT: {fileID: 7162047107731860652, guid: f2596ecf56101a043814e768e401ddc0, type: 3}
@@ -26651,3 +26709,4 @@ SceneRoots:
   - {fileID: 1505203319}
   - {fileID: 1984186247}
   - {fileID: 679052921}
+  - {fileID: 1708872002}

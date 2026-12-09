@@ -13,8 +13,8 @@ public class Data
 
     public int location;
     public float totalCash;
-    public List<Vector2> fishInventory = new List<Vector2>();
-    public List<Vector2> cooler = new List<Vector2>();
+    public List<Vector3> fishInventory = new List<Vector3>();
+    public List<Vector3> cooler = new List<Vector3>();
     public int currentCaught;
     public List<int> itemsLevel = new List<int>();
     public int day;

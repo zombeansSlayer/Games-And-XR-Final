@@ -1,22 +1,23 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
-using TMPro;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEditor.Build.Content;
+using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 
 public class PlayerMarketManagement : MonoBehaviour
 {
     public Transform cameraTransform;
     public TextMeshProUGUI interactText;
     public GameObject interactGraphic;
-    public GameObject fishHoldingGraphic;
+    public List<GameObject> fishHoldingGraphics;
     public GameObject storageBox;
     public GameObject registerFishGraphics;
-    public GameObject stiffFishPrefab;
+    public List<GameObject> stiffFishPrefabs;
     public float maxInteractDistance;
     public LayerMask interactableLayer;
-    public Vector2 fishHolding;
+    public Vector3 fishHolding;
 
     public GameObject cthulhu;
 
@@ -87,7 +88,7 @@ public class PlayerMarketManagement : MonoBehaviour
             {
                 interactText.text = interactable.interactableFlavorText;
                 int coolerStorage = gameManager.cooler.Count;
-                if (fishHolding != Vector2.zero)
+                if (fishHolding != Vector3.zero)
                     coolerStorage--;
 
                 int storageStorage = gameManager.fishInventory.Count;
@@ -124,7 +125,7 @@ public class PlayerMarketManagement : MonoBehaviour
             valueUI[0].text = $"${displayCash:0.00}";
         }
 
-        if (fishHolding != Vector2.zero && !audioManager.sounds[5].isPlaying)
+        if (fishHolding != Vector3.zero && !audioManager.sounds[5].isPlaying)
         {
             audioManager.PlayAudio(5);
         }
@@ -170,7 +171,7 @@ public class PlayerMarketManagement : MonoBehaviour
             interactText.text = noFishText;
             return;
         }
-        else if (fishHolding != Vector2.zero)
+        else if (fishHolding != Vector3.zero)
         {
             interactText.text = "You're already holding a fish. Take your fish to the box with ice in it so customers can buy it.";
             return;
@@ -181,16 +182,38 @@ public class PlayerMarketManagement : MonoBehaviour
 
         fishHolding = gameManager.cooler[selectedFish];
 
-        fishHoldingGraphic.SetActive(true);
-        fishHoldingGraphic.transform.localScale = Vector3.one * 10;
-        fishHoldingGraphic.transform.localScale *= fishHolding.x;
+        int chosenFish = Convert.ToInt32(fishHolding.z);
+        if (chosenFish == 1)
+        {
+            fishHoldingGraphics[0].SetActive(true);
+            fishHoldingGraphics[0].transform.localScale = Vector3.one;
+            fishHoldingGraphics[0].transform.localScale *= fishHolding.x;
+        }
+        else if (chosenFish == 2 || chosenFish == 3)
+        {
+            fishHoldingGraphics[1].SetActive(true);
+            fishHoldingGraphics[1].transform.localScale = Vector3.one;
+            fishHoldingGraphics[1].transform.localScale *= fishHolding.x;
+        }
+        else if (chosenFish == 4 || chosenFish == 5)
+        {
+            fishHoldingGraphics[2].SetActive(true);
+            fishHoldingGraphics[2].transform.localScale = Vector3.one;
+            fishHoldingGraphics[2].transform.localScale *= fishHolding.x;
+        }
+        else
+        {
+            fishHoldingGraphics[3].SetActive(true);
+            fishHoldingGraphics[3].transform.localScale = Vector3.one;
+            fishHoldingGraphics[3].transform.localScale *= fishHolding.x;
+        }
 
         audioManager.PlayAudio(4);
         audioManager.PlayAudio(6);
     }
     public void PutFishOnDisplay(string noFishText)
     {
-        if (fishHolding == Vector2.zero)
+        if (fishHolding == Vector3.zero)
         {
             interactText.text = noFishText;
             return;
@@ -200,7 +223,10 @@ public class PlayerMarketManagement : MonoBehaviour
         gameManager.cooler.Remove(fishHolding);
         fishHolding = Vector2.zero;
 
-        fishHoldingGraphic.SetActive(false);
+        foreach (GameObject fish in fishHoldingGraphics)
+        {
+            fish.SetActive(false);
+        }
 
         UpdateFishDisplay();
 
@@ -262,7 +288,15 @@ public class PlayerMarketManagement : MonoBehaviour
         {
             if (i <= allDisplayFish.Count)
             {
-                stiffFish.Add(Instantiate(stiffFishPrefab, allDisplayFish[i].position, Quaternion.Euler(allDisplayFish[i].eulerAngles)));
+                int fishType = Convert.ToInt32(gameManager.fishInventory[i].z);
+                if (fishType == 1)
+                    stiffFish.Add(Instantiate(stiffFishPrefabs[0], allDisplayFish[i].position, Quaternion.Euler(allDisplayFish[i].eulerAngles)));
+                else if (fishType == 2 || fishType == 3)
+                    stiffFish.Add(Instantiate(stiffFishPrefabs[1], allDisplayFish[i].position, Quaternion.Euler(allDisplayFish[i].eulerAngles)));
+                else if (fishType == 4 || fishType == 5)
+                    stiffFish.Add(Instantiate(stiffFishPrefabs[2], allDisplayFish[i].position, Quaternion.Euler(allDisplayFish[i].eulerAngles)));
+                else
+                    stiffFish.Add(Instantiate(stiffFishPrefabs[3], allDisplayFish[i].position, Quaternion.Euler(allDisplayFish[i].eulerAngles)));
             }
         }
 
@@ -275,7 +309,15 @@ public class PlayerMarketManagement : MonoBehaviour
         {
             for (int i = 0; i < customers.customers[0].GetComponent<Customer>().fishBuying.Count; i++)
             {
-                registerFish[i].SetActive(true);
+                int fishType = Convert.ToInt32(customers.customers[0].GetComponent<Customer>().fishBuying[i].z);
+                if (fishType == 1)
+                    registerFish.Add(Instantiate(stiffFishPrefabs[0], registerFishGraphics.transform.GetChild(i).position, Quaternion.Euler(registerFishGraphics.transform.GetChild(i).eulerAngles)));
+                else if (fishType == 2 || fishType == 3)
+                    registerFish.Add(Instantiate(stiffFishPrefabs[1], registerFishGraphics.transform.GetChild(i).position, Quaternion.Euler(registerFishGraphics.transform.GetChild(i).eulerAngles)));
+                else if (fishType == 4 || fishType == 5)
+                    registerFish.Add(Instantiate(stiffFishPrefabs[2], registerFishGraphics.transform.GetChild(i).position, Quaternion.Euler(registerFishGraphics.transform.GetChild(i).eulerAngles)));
+                else
+                    registerFish.Add(Instantiate(stiffFishPrefabs[3], registerFishGraphics.transform.GetChild(i).position, Quaternion.Euler(registerFishGraphics.transform.GetChild(i).eulerAngles)));
             }
         }
     }

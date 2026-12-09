@@ -1,18 +1,9 @@
 TO DO AFTER (whatever time remains)
 
-GENERAL:
-More Settings
-Various fixes
 More Fish Variants
-Challenge Menu
-Various fixes
-
-SPECIFIC:
 Camera Walking Anim
 Advertising should increase cash per pound, Incense should give a small multiplier to fish size & value
 Do something about the motor
-
 Skybox color change across day (find out how easy it is)
-
 Beach environment additions
 add more feel aspects to the market section

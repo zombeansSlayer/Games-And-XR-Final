@@ -23,6 +23,7 @@ TagManager:
   - Cooler
   - Creak
   - SaveSystem
+  - Light
   layers:
   - Default
   - TransparentFX

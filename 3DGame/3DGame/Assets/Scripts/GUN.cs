@@ -14,7 +14,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
     public GameObject crankAnchor;
     [SerializeField] private Vector3 cranchorOffset;
     private List<GameObject> reelButton = new List<GameObject> { };
-    public GameObject fishPrefab;
+    public List<GameObject> fishPrefabs = new List<GameObject>();
     public GameObject spearPrefab;
     public GameObject reelButtonPrefab;
     public GameObject reelButtonPrefabCT;
@@ -515,7 +515,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
         float moneyPerPound = (gameManager.location * 10) + 5;
         if (gameManager.location == 6)
             moneyPerPound += gameManager.itemsLevel[2] * 5;
-        gameManager.cooler.Add(new Vector2(fish.GetComponent<FishBehavior>().sizeModifier, moneyPerPound));
+        gameManager.cooler.Add(new Vector3(fish.GetComponent<FishBehavior>().sizeModifier, moneyPerPound, gameManager.location));
         Destroy(fish);
         Destroy(spearProjectile);
         spear.SetActive(true);
@@ -544,7 +544,16 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
         audioManager.PlayAudio(12);
         fishFinderAnim.SetTrigger("Blink");
 
-        fish = Instantiate(fishPrefab);
+        if (gameManager.location == 1)
+            fish = Instantiate(fishPrefabs[0]); // Minnow
+        else if (gameManager.location < 4)
+            fish = Instantiate(fishPrefabs[1]); // Bass
+        else if (gameManager.location < 6)
+            fish = Instantiate(fishPrefabs[2]); // Shark
+        else if (gameManager.location == 6)
+            fish = Instantiate(fishPrefabs[3]); // Tentacle
+        else
+            Debug.LogWarning("You are not on the map.");
     }
     public void BreakAwayFish()
     {
