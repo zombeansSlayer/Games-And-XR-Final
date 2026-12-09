@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class PlayerMovement : MonoBehaviour
 {
     public Camera mainCam;
+    public Animator anim;
     public GameObject pauseMenu;
     public GameObject endOfDayScreen;
     public Rigidbody rb;
@@ -61,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
             rb.constraints = RigidbodyConstraints.FreezeRotation;
 
             moveDirection = controlsManager.move.ReadValue<Vector2>();
+            anim.SetBool("Walking", Mathf.Abs(moveDirection.x) + Mathf.Abs(moveDirection.y) > 0);
 
             if (usingController && gun != null && !gun.aiming)
                 lookDirection = controlsManager.look.ReadValue<Vector2>() * 6;

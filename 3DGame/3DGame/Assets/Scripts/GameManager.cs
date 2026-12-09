@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public int location;
     public float totalCash;
     public float moneyPerPound;
+    public float travelTimeJumpMod = 3f;
     public CustomerSpawner customerSpawner;
     public SaveSystem saveSystem;
     public TextMeshProUGUI clock;
@@ -105,7 +106,7 @@ public class GameManager : MonoBehaviour
 
     public void Upgrade(int itemToUpgrade)
     {
-        if ((totalCash >= Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 100) && !((itemToUpgrade == 0 || itemToUpgrade == 3) && itemsLevel[itemToUpgrade] >= 5))
+        if ((totalCash >= Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 100) && !(itemToUpgrade == 3 && itemsLevel[itemToUpgrade] >= 5))
         {
             totalCash -= (Math.Pow(itemsLevel[itemToUpgrade] + 1, 2) * 100).ConvertTo<float>();
             itemsLevel[itemToUpgrade]++;
@@ -157,9 +158,9 @@ public class GameManager : MonoBehaviour
 
         if (itemsLevel[3] < 5)
         {
-            int timeAdvanced = (10 - (itemsLevel[3] * 2)) * location;
+            float timeAdvanced = (10 - (itemsLevel[3] * 2)) * location * travelTimeJumpMod;
             dayClock += timeAdvanced;
-            dailyTravelTime += timeAdvanced;
+            dailyTravelTime += Convert.ToInt32(timeAdvanced);
         }
 
         if (!goingOut) location = 0;

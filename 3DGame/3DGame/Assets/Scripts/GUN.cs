@@ -194,7 +194,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
                     reelButton.RemoveAt(i);
                 }
             }
-            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 2f) + 1f);
+            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 1.5f) + 1f);
 
             if (spearProjectile != null)
                 spearProjectile.transform.position = fish.transform.position;
@@ -502,6 +502,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
         gameManager.currentCaught = caught;
 
         float lbs = fish.GetComponent<FishBehavior>().sizeModifier;
+        lbs *= 1 + (gameManager.itemsLevel[2] * 0.25f);
 
         if (!gameManager.controlDisplays)
             caughtScreen.transform.GetChild(2).gameObject.SetActive(false);
@@ -512,9 +513,9 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
             caughtScreen.transform.GetChild(4).gameObject.SetActive(true);
         }
 
-        float moneyPerPound = (gameManager.location * 10) + 5;
-        if (gameManager.location == 6)
-            moneyPerPound += gameManager.itemsLevel[2] * 5;
+        float moneyPerPound = (gameManager.location * 5) + 5;
+        moneyPerPound += gameManager.itemsLevel[0] * 5;
+        moneyPerPound *= 1 + (gameManager.itemsLevel[2] * 0.25f);
         gameManager.cooler.Add(new Vector3(fish.GetComponent<FishBehavior>().sizeModifier, moneyPerPound, gameManager.location));
         Destroy(fish);
         Destroy(spearProjectile);

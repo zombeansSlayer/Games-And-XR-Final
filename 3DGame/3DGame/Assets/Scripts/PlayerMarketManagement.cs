@@ -63,7 +63,6 @@ public class PlayerMarketManagement : MonoBehaviour
             cthulhu.SetActive(false);
 
         UpdateCostNumbers();
-        UpdateValueNumbers();
         UpdateFishDisplay();
     }
 
@@ -240,7 +239,7 @@ public class PlayerMarketManagement : MonoBehaviour
         int i = 0;
         foreach (var button in upgradeCostText)
         {
-            if ((i == 0 || i == 3) && gameManager.itemsLevel[i] >= 5)
+            if (i == 3 && gameManager.itemsLevel[i] >= 5)
             {
                 button.text = $"Max";
             }
@@ -256,19 +255,6 @@ public class PlayerMarketManagement : MonoBehaviour
             level.text = $"Level: {gameManager.itemsLevel[j] + 1}";
             j++;
         }
-    }
-
-    public void UpdateValueNumbers()
-    {
-
-        int totalFish = gameManager.fishInventory.Count;
-        foreach (var customer in customers.customers)
-        {
-            foreach (var fish in customer.GetComponent<Customer>().fishBuying) {
-                totalFish++;
-            }
-        }
-        valueUI[1].text = $"Fish in Stock: {totalFish}";
     }
 
     public void UpdateFishDisplay()

@@ -26,28 +26,15 @@ public class FishBehavior : MonoBehaviour
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
 
-        List<float> sizes = new List<float> { };
+        if (gameManager.location == 1) sizeModifier = (Random.Range(0.6f, 1f));
+        else if (gameManager.location == 2) sizeModifier = (Random.Range(0.9f, 1.2f));
+        else if (gameManager.location == 3) sizeModifier = (Random.Range(1.2f, 2f));
+        else if (gameManager.location == 4) sizeModifier = (Random.Range(2f, 2.9f));
+        else if (gameManager.location == 5) sizeModifier = (Random.Range(2.9f, 3.5f));
+        else if (gameManager.location == 6) sizeModifier = (Random.Range(7f, 7.5f));
 
-        for (int i = 0; i < gameManager.itemsLevel[2] + 1; i++)
-        {
-            if (gameManager.location == 1) sizes.Add(Random.Range(0.6f, 1f));
-            else if (gameManager.location == 2) sizes.Add(Random.Range(0.9f, 1.2f));
-            else if (gameManager.location == 3) sizes.Add(Random.Range(1.2f, 2f));
-            else if (gameManager.location == 4) sizes.Add(Random.Range(2f, 2.9f));
-            else if (gameManager.location == 5) sizes.Add(Random.Range(2.9f, 3.5f));
-            else if (gameManager.location == 6) sizes.Add(Random.Range(1f, 1.5f) + gameManager.itemsLevel[2]);
-        }
-        float currentBiggest = 0;
-        foreach (float size in sizes)
-        {
-            if (size > currentBiggest)
-                currentBiggest = size;
-        }
 
-        sizeModifier = currentBiggest;
-
-        transform.localScale = Vector3.one * sizeModifier * 10;
-        //sizeModifier = (transform.localScale.x + transform.localScale.y + transform.localScale.z) / 45;
+        transform.localScale = Vector3.one * sizeModifier * 10 * (1 + (gameManager.itemsLevel[2] * 0.25f));
 
         foreach (GameObject t in GameObject.FindGameObjectsWithTag("Bounds"))
         {
@@ -109,7 +96,7 @@ public class FishBehavior : MonoBehaviour
 
         if (AILevel == 1 || AILevel == 2)
         {
-            gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, floatingPosition, flyingSpeed * angryModifier * Time.deltaTime * sizeModifier * nearModifier);
+            gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, floatingPosition, Mathf.Clamp(flyingSpeed * angryModifier * sizeModifier * Time.deltaTime * nearModifier, 0, 1 * angryModifier));
             floatingPosition = Vector3.MoveTowards(floatingPosition, floatingPosition2, flyingSpeed * angryModifier * Time.deltaTime * sizeModifier);
         }
 
@@ -118,7 +105,7 @@ public class FishBehavior : MonoBehaviour
 
         else if (AILevel == 0)
         {
-            gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, floatingPosition, flyingSpeed * sizeModifier * Time.deltaTime * nearModifier);
+            gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, floatingPosition, Mathf.Clamp(flyingSpeed * sizeModifier * Time.deltaTime * nearModifier, 0, 1));
             floatingPosition = Vector3.MoveTowards(floatingPosition, floatingPosition2, flyingSpeed * sizeModifier * Time.deltaTime);
         }
 
