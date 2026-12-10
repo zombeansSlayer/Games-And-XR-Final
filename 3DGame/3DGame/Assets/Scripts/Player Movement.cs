@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class PlayerMovement : MonoBehaviour
     public float accel;
     public GUN gun;
     public ControllerMenuNav menuNav;
+
+    public List<GameObject> extraMenus = new List<GameObject>();
 
     private Vector2 mouse = Vector2.zero;
 
@@ -57,12 +60,12 @@ public class PlayerMovement : MonoBehaviour
             dayOver = true;
         }
         // PLAYER AND CAMERA MOVEMENT
+        anim.SetBool("Walking", Mathf.Abs(moveDirection.x) + Mathf.Abs(moveDirection.y) > 0);
         if (Cursor.visible == false)
         {
             rb.constraints = RigidbodyConstraints.FreezeRotation;
 
             moveDirection = controlsManager.move.ReadValue<Vector2>();
-            anim.SetBool("Walking", Mathf.Abs(moveDirection.x) + Mathf.Abs(moveDirection.y) > 0);
 
             if (usingController && gun != null && !gun.aiming)
                 lookDirection = controlsManager.look.ReadValue<Vector2>() * 6;
@@ -85,6 +88,17 @@ public class PlayerMovement : MonoBehaviour
 
         if (controlsManager.pause.WasPressedThisFrame() && !paused) // Pause
         {
+            bool menuWasActive = false;
+            foreach (GameObject menu in extraMenus)
+            {
+                if (menu.activeInHierarchy)
+                {
+                    menu.SetActive(false);
+                    menuWasActive = true;
+                    gameManager.CursorLock(true);
+                }
+            }
+            if (menuWasActive) return;
             paused = true;
             //Time.timeScale = 0f;
             gameManager.paused = true;

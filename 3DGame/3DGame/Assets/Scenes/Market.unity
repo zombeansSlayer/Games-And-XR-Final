@@ -17076,7 +17076,7 @@ Transform:
   m_GameObject: {fileID: 832826547}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.07151458, z: -0, w: 0.9974396}
-  m_LocalPosition: {x: -3.05, y: 0.875, z: -18.65}
+  m_LocalPosition: {x: 0.885, y: 0.875, z: -8.513}
   m_LocalScale: {x: 1.3182, y: 1.3182, z: 1.3182}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -30887,6 +30887,9 @@ MonoBehaviour:
   accel: 50
   gun: {fileID: 0}
   menuNav: {fileID: 1082544914}
+  extraMenus:
+  - {fileID: 2078401947}
+  - {fileID: 860450193}
 --- !u!54 &1387180324
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -58049,7 +58052,7 @@ Transform:
   m_GameObject: {fileID: 8363242210334955716}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 4.58, y: 0, z: 12.163416}
+  m_LocalPosition: {x: 4.58, y: 0, z: 12.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

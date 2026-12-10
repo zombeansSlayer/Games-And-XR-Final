@@ -1,0 +1,1729 @@
+fileFormatVersion: 2
+guid: 6c508decc65e90443959a3ba76bf2ad7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5915
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6ebcea4b0b45f942a1e92d28de9208e
+      internalID: -1673114266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 5915
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 049875bc2504a954bab8558fad5cc5e0
+      internalID: 1376852247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 5915
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bd409bf66787974dab8d84172a0ba0c
+      internalID: -1529165012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 5915
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfbab48bd52bd0f4cabe278edffd8e79
+      internalID: 1425891520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 5915
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e76c317c0145ec64eace84792cd21b81
+      internalID: 1417508562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5460
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 458e575a83428aa42a05f0d47abdefe5
+      internalID: -1715772239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 5460
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e76b8ef09274cb44f86b9e95e0c4e623
+      internalID: 1372976274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 5460
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fb823ed7190baf428a803f25d952959
+      internalID: 596002840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 5460
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e93e265c0773c1344a22f126af001853
+      internalID: 694191720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 5460
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a2397c72e0b1604da8391c7cece7b97
+      internalID: -1605988222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5005
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42036a923010d41489e086dcf3d4c5d9
+      internalID: -1910151960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 5005
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 973dfcaf082094c4ea7fee490156e8fe
+      internalID: 1365844499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 5005
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 051aed0c962682f46a5ab4ed66fdbf5e
+      internalID: 1316403393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 5005
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ae6caf0ae2770740944b09d5d198f8a
+      internalID: 844553473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 5005
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ab6be018eae23408e080609fae01d7
+      internalID: -275634997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4550
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edcf18989094fe241a89de86ad3108dc
+      internalID: 224919648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 4550
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc119af86cdf57e4abcf58ebb9f9065a
+      internalID: -270209512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 4550
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b4339190549c064c8e7d570cd13c8fe
+      internalID: 742676628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 4550
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1280dbba17a63164f80fcdb252c9ead3
+      internalID: 1363454306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 4550
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30eba551bf9bb8446ac42d957de0d001
+      internalID: -1616819627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4095
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 398ab3a6b3f22854c917d4610246500b
+      internalID: -216526112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 4095
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcff677509873cf448f4eddef16eb3d2
+      internalID: 525435976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_22
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 4095
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7dad235d7cd13343a8b9f6be12c1820
+      internalID: -1271869253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_23
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 4095
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6151cb73a11a8964fad807231980647e
+      internalID: 1149485518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_24
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 4095
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e46a7ab725dfa64a81bdd84f7c43a02
+      internalID: -704108451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3640
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7c1506e79c079a449918054d03c272e
+      internalID: -276373023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_26
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 3640
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f838d650d348f2848bc4fdca4fe3958a
+      internalID: -1038767054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_27
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 3640
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ca4153e84f8d3242b8a38c78004888c
+      internalID: -1259699609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_28
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 3640
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a355cbaf7b5c094ea8ed12696d406ad
+      internalID: 1008055099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_29
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 3640
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3beb8e13716914b458118fa6b97af4a1
+      internalID: 46574170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3185
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66fb8344ead375b45a91e5c2b4a7e583
+      internalID: 930128426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_31
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 3185
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1b02abb19c82b429fe324e2fa1e5eb
+      internalID: 1812943397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_32
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 3185
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f8d1e06b57c058448f27f73a582d067
+      internalID: -1349561630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_33
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 3185
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb84152a25f57384ca7d24d0a657c222
+      internalID: 1797540171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_34
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 3185
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bc5de2e131ed3645bf7c8a9525ca742
+      internalID: 1168200216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2730
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3bb8bbf7bfdeb04fb55d1461911b828
+      internalID: -525099836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_36
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 2730
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c1dacc047575ec4a9791eb2bed5ab49
+      internalID: 2017387672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_37
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 2730
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b7d92303346f5547bc89d6dbd5c1a9e
+      internalID: -573234154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_38
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 2730
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b918a02dd70b5d4994369b9845d2026
+      internalID: -478226071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_39
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 2730
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c6599e241594bc4db41943f649a6f7e
+      internalID: 549207582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2275
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efc14887112d99e49bc21a91e954426b
+      internalID: 1796716436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_41
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 2275
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76e066d179dcf4f45a7a3c541e98eed9
+      internalID: -1457683036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_42
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 2275
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdff744a9b2ac2c4f8ba81058b277838
+      internalID: -1759765058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_43
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 2275
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7400648c86bbe8940a1431425b296b87
+      internalID: -160871490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_44
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 2275
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4de49ec378f302b45820d4c8c882c080
+      internalID: 1725906294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1820
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67abb019f246b2642b0ec1bc4f699470
+      internalID: -794469993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_46
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 1820
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb4e74b6587200a4b80f65e2b58a6244
+      internalID: -213899513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_47
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 1820
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c13dd1c918ab1dd488a8e1292e92e2dd
+      internalID: 2124981103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_48
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 1820
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3657c5c5ef314fa4191907f0aaf9a81b
+      internalID: -1958661618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_49
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 1820
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b29156a666643ff4eaa847128e5543dd
+      internalID: -611513801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1365
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6711cda16db11514d97df32fd38b2802
+      internalID: -71066580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_51
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 1365
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25308d8fda75f1f4788daf5db7278b1f
+      internalID: 23413079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_52
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 1365
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b4db93032b857440afdf85cdb4d58b1
+      internalID: -626328685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_53
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 1365
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc766a063940bbe4c8461e3bb80f181f
+      internalID: 57958189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_54
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 1365
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97b11aba5a36c724daec37c702a69c73
+      internalID: -913436311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 910
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9ccff3d396de5d498dbec898ac2d335
+      internalID: -201077255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_56
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 910
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ccc0e679eb1c68419bf1501ae38cccb
+      internalID: 1383497634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_57
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 910
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55cdd88ce4c616649be3894968acf3e2
+      internalID: 638845604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_58
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 910
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32b1a37664f90b9478e3cc2bbc92ccf6
+      internalID: 1021870409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_59
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 910
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c1ff0398b376434fbed622c58008d8d
+      internalID: 313603613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 455
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8a5b89b50afb8343a9e6e5992116ffd
+      internalID: -826151878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_61
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 455
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa31b080b3274a498627ad7f3d1a8f2
+      internalID: 1295253312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_62
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 455
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a219ae7ec08d01f47bfb6247dc5d53ee
+      internalID: 578677536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_63
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 455
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 496862a863f15a948913850305dd2dae
+      internalID: -776662470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_64
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 455
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b65b2bb570c07ac42bccad329ff9f01b
+      internalID: 1277915595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b058254239e147c4ea6070af181ec87d
+      internalID: -775891749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_66
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 0
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5e6568ded219434797d5bc015916f7c
+      internalID: 546475895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_67
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 0
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 002166aaae26f264eac0170ad67cf0f0
+      internalID: 350682289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_68
+      rect:
+        serializedVersion: 2
+        x: 2430
+        y: 0
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a208f39a8df040f45926590c166fd319
+      internalID: 1748069658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TentacleSingin Spritesheet_69
+      rect:
+        serializedVersion: 2
+        x: 3240
+        y: 0
+        width: 810
+        height: 455
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88dacde25987c014397ef9abef30d9e4
+      internalID: -1093740996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a7f4f21b6df06a045ba49d0163eca4b7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":14.0},"gridSpriteSize":{"x":810.0,"y":455.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      TentacleSingin Spritesheet_0: -1673114266
+      TentacleSingin Spritesheet_1: 1376852247
+      TentacleSingin Spritesheet_10: -1910151960
+      TentacleSingin Spritesheet_11: 1365844499
+      TentacleSingin Spritesheet_12: 1316403393
+      TentacleSingin Spritesheet_13: 844553473
+      TentacleSingin Spritesheet_14: -275634997
+      TentacleSingin Spritesheet_15: 224919648
+      TentacleSingin Spritesheet_16: -270209512
+      TentacleSingin Spritesheet_17: 742676628
+      TentacleSingin Spritesheet_18: 1363454306
+      TentacleSingin Spritesheet_19: -1616819627
+      TentacleSingin Spritesheet_2: -1529165012
+      TentacleSingin Spritesheet_20: -216526112
+      TentacleSingin Spritesheet_21: 525435976
+      TentacleSingin Spritesheet_22: -1271869253
+      TentacleSingin Spritesheet_23: 1149485518
+      TentacleSingin Spritesheet_24: -704108451
+      TentacleSingin Spritesheet_25: -276373023
+      TentacleSingin Spritesheet_26: -1038767054
+      TentacleSingin Spritesheet_27: -1259699609
+      TentacleSingin Spritesheet_28: 1008055099
+      TentacleSingin Spritesheet_29: 46574170
+      TentacleSingin Spritesheet_3: 1425891520
+      TentacleSingin Spritesheet_30: 930128426
+      TentacleSingin Spritesheet_31: 1812943397
+      TentacleSingin Spritesheet_32: -1349561630
+      TentacleSingin Spritesheet_33: 1797540171
+      TentacleSingin Spritesheet_34: 1168200216
+      TentacleSingin Spritesheet_35: -525099836
+      TentacleSingin Spritesheet_36: 2017387672
+      TentacleSingin Spritesheet_37: -573234154
+      TentacleSingin Spritesheet_38: -478226071
+      TentacleSingin Spritesheet_39: 549207582
+      TentacleSingin Spritesheet_4: 1417508562
+      TentacleSingin Spritesheet_40: 1796716436
+      TentacleSingin Spritesheet_41: -1457683036
+      TentacleSingin Spritesheet_42: -1759765058
+      TentacleSingin Spritesheet_43: -160871490
+      TentacleSingin Spritesheet_44: 1725906294
+      TentacleSingin Spritesheet_45: -794469993
+      TentacleSingin Spritesheet_46: -213899513
+      TentacleSingin Spritesheet_47: 2124981103
+      TentacleSingin Spritesheet_48: -1958661618
+      TentacleSingin Spritesheet_49: -611513801
+      TentacleSingin Spritesheet_5: -1715772239
+      TentacleSingin Spritesheet_50: -71066580
+      TentacleSingin Spritesheet_51: 23413079
+      TentacleSingin Spritesheet_52: -626328685
+      TentacleSingin Spritesheet_53: 57958189
+      TentacleSingin Spritesheet_54: -913436311
+      TentacleSingin Spritesheet_55: -201077255
+      TentacleSingin Spritesheet_56: 1383497634
+      TentacleSingin Spritesheet_57: 638845604
+      TentacleSingin Spritesheet_58: 1021870409
+      TentacleSingin Spritesheet_59: 313603613
+      TentacleSingin Spritesheet_6: 1372976274
+      TentacleSingin Spritesheet_60: -826151878
+      TentacleSingin Spritesheet_61: 1295253312
+      TentacleSingin Spritesheet_62: 578677536
+      TentacleSingin Spritesheet_63: -776662470
+      TentacleSingin Spritesheet_64: 1277915595
+      TentacleSingin Spritesheet_65: -775891749
+      TentacleSingin Spritesheet_66: 546475895
+      TentacleSingin Spritesheet_67: 350682289
+      TentacleSingin Spritesheet_68: 1748069658
+      TentacleSingin Spritesheet_69: -1093740996
+      TentacleSingin Spritesheet_7: 596002840
+      TentacleSingin Spritesheet_8: 694191720
+      TentacleSingin Spritesheet_9: -1605988222
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

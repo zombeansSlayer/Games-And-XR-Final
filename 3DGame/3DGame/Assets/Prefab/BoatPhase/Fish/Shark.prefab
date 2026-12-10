@@ -755,7 +755,7 @@ Animator:
   m_GameObject: {fileID: 4250207589490545579}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 59504aab467f36f46b7300107db37358, type: 2}
+  m_Controller: {fileID: 9100000, guid: 30188b493d505e54c8463d153fc19b3d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -935,8 +935,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.01, y: 0.019245014, z: 0.069056354}
-  m_Center: {x: 0, y: 0.024815537, z: 0.0016712666}
+  m_Size: {x: 0.01, y: 0.033109985, z: 0.10177249}
+  m_Center: {x: 0, y: 0.024785465, z: 0.0046551786}
 --- !u!1 &5418874783145119861
 GameObject:
   m_ObjectHideFlags: 0

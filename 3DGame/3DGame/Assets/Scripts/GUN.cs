@@ -27,6 +27,8 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
     public GameObject rightClickGraphic;
     public GameObject scrollGraphic;
     public GameObject exitToMarketConfirm;
+    public GameObject returnInteractGraphic;
+    public ControllerMenuNav menuNav;
     private GameObject rippleSpawner;
     private GameObject hand;
     private GameObject circleSplash;
@@ -87,10 +89,17 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
     private void Update()
     {
         usingController = controlsManager.usingController;
-        if (gameManager.paused)
+        if (gameManager.paused){
+            if (Cursor.visible == false) gameManager.CursorLock(false);
             return;
+        }
 
         Camera cam = mainCam.GetComponent<Camera>();
+
+        if (exitToMarketConfirm.activeInHierarchy && Cursor.visible == false)
+        {
+            gameManager.CursorLock(false);
+        }
 
 
         if (!reeling)
@@ -104,18 +113,20 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
             }
             if (!aiming && controlsManager.fire.WasPressedThisFrame() && !atWheel && !Cursor.visible)
             {
+                if (returnInteractGraphic.activeInHierarchy) returnInteractGraphic.SetActive(false);
                 rightClickGraphic.SetActive(true);
             }
-            else if (!aiming && (controlsManager.fire.WasPressedThisFrame() || controlsManager.interact.WasPressedThisFrame()) == true && atWheel)
+            else if (!aiming && atWheel && caughtScreen == null)
             {
-                exitToMarketConfirm.SetActive(true);
-
-                if (!usingController) 
-                    gameManager.CursorLock(false);
-
-                if (usingController)
-                    exitToMarketConfirm.transform.GetChild(3).gameObject.SetActive(true); // Buttons to press graphics for gamepad
+                if (!returnInteractGraphic.activeInHierarchy) returnInteractGraphic.SetActive(true);
+                if (controlsManager.fire.WasPressedThisFrame() || controlsManager.interact.WasPressedThisFrame())
+                {
+                    exitToMarketConfirm.SetActive(true);
+                    menuNav.SelectNewMenu(exitToMarketConfirm);
+                }
             }
+            else if (returnInteractGraphic.activeInHierarchy) returnInteractGraphic.SetActive(false);
+
             if (usingController && exitToMarketConfirm.activeInHierarchy)
             {
                 if (controlsManager.A.WasPressedThisFrame())
@@ -361,6 +372,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
             if (spearHit.hitFish && !spearHit.returning) // If the spear hits the fish
             {
                 HitFish();
+                Invoke("CreateHand", 0.5f);
             }
 
             else if (spearHit.hitOther && !spearHit.returning) // If the spear hits the boat
@@ -493,16 +505,33 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
 
         gameManager.dailyFish++;
 
-        Destroy(rippleSpawner);
-        Animator handAncAnim = hand.GetComponent<Animator>();
-        Animator handAnim = hand.transform.GetChild(0).gameObject.GetComponent<Animator>();
-        handAncAnim.enabled = true;
-        handAncAnim.SetTrigger("Finish");
+        if (rippleSpawner != null) Destroy(rippleSpawner);
+        if (hand != null)
+        {
+            Animator handAncAnim = hand.GetComponent<Animator>();
+            Animator handAnim = hand.transform.GetChild(0).gameObject.GetComponent<Animator>();
+            handAncAnim.enabled = true;
+            handAncAnim.SetTrigger("Finish");
+            handAnim.SetTrigger("Release");
+        }
         caught++;
         gameManager.currentCaught = caught;
 
         float lbs = fish.GetComponent<FishBehavior>().sizeModifier;
         lbs *= 1 + (gameManager.itemsLevel[2] * 0.25f);
+
+        caughtScreen = Instantiate(caughtScreenPrefab, GameObject.Find("Canvas").transform);
+
+        Transform backBoard = caughtScreen.transform.GetChild(1);
+
+        if (gameManager.location == 1)
+            backBoard.GetChild(0).gameObject.SetActive(true);
+        else if (gameManager.location == 2 || gameManager.location == 3)
+            backBoard.GetChild(1).gameObject.SetActive(true);
+        else if (gameManager.location == 4 || gameManager.location == 5)
+            backBoard.GetChild(2).gameObject.SetActive(true);
+        else if (gameManager.location == 6)
+            backBoard.GetChild(3).gameObject.SetActive(true);
 
         if (!gameManager.controlDisplays)
             caughtScreen.transform.GetChild(2).gameObject.SetActive(false);
@@ -516,16 +545,17 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
         float moneyPerPound = (gameManager.location * 5) + 5;
         moneyPerPound += gameManager.itemsLevel[0] * 5;
         moneyPerPound *= 1 + (gameManager.itemsLevel[2] * 0.25f);
+
+        caughtScreen.transform.GetChild(3).gameObject.GetComponent<TextMeshProUGUI>().text = new string($"Size: {(lbs * 5):0.00} lbs\nValue: ${lbs * moneyPerPound:0.00}");
+
         gameManager.cooler.Add(new Vector3(fish.GetComponent<FishBehavior>().sizeModifier, moneyPerPound, gameManager.location));
         Destroy(fish);
         Destroy(spearProjectile);
         spear.SetActive(true);
         scrollGraphic.SetActive(false);
 
-        caughtScreen = Instantiate(caughtScreenPrefab, GameObject.Find("Canvas").transform);
-        caughtScreen.transform.GetChild(3).gameObject.GetComponent<TextMeshProUGUI>().text = new string($"Size: {(lbs * 5):0.00} lbs\nValue: ${lbs * moneyPerPound:0.00}");
 
-        handAnim.SetTrigger("Release");
+
 
         audioManager.StopAudio(9);
 
@@ -591,8 +621,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
     }
     public void CreateHand()
     {
-        if (reeling)
-            hand = Instantiate(handPrefab, transform.parent);
+        hand = Instantiate(handPrefab, transform.parent);
     }
 
     private void DeleteParticleSystem()

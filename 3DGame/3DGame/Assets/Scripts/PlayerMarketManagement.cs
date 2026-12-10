@@ -272,7 +272,7 @@ public class PlayerMarketManagement : MonoBehaviour
 
         for (int i = 0; i < gameManager.fishInventory.Count; i++)
         {
-            if (i <= allDisplayFish.Count)
+            if (i < allDisplayFish.Count)
             {
                 int fishType = Convert.ToInt32(gameManager.fishInventory[i].z);
                 if (fishType == 1)

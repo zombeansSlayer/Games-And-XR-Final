@@ -208,7 +208,7 @@ public class MainMenu : MonoBehaviour
         }
 
         return $"${loadedData.totalCash:0.00}\n" +
-                $"{loadedData.fishInventory.Count} fish\n\n" +
+                $"{loadedData.fishInventory.Count + loadedData.cooler.Count} fish\n\n" +
                 $"{clock}\n" +
                 $"{locationName}\n\n" +
                 $"adv: {loadedData.itemsLevel[0]} str: {loadedData.itemsLevel[1]}\n" +

@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System.Linq;
+using System.IO;
 
 public class GameManager : MonoBehaviour
 {
@@ -59,10 +60,14 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        if (FOVVariable <= 0)
+        if (!File.Exists(Application.persistentDataPath + "/TMSSaves/autosave.fish"))
+        {
             FOVVariable = 60;
-        if (lookSpeed <= 0)
             lookSpeed = 0.25f;
+            Screen.fullScreen = true;
+            controlDisplays = true;
+            itemsLevel = new List<int> { 0, 0, 0, 0 };
+        }
 
         if (dayClock >= 600 && !warned)
         {
@@ -131,16 +136,19 @@ public class GameManager : MonoBehaviour
         dailyMiss = 0;
         dailyUpgrades = 0;
 
-        if (day < 5)
+        bool weekOver = false;
+        if (day != 5)
         {
             day++;
             saveSystem.Save();
             saveSystem.SaveDay(day);
         }
+        else
+            weekOver = true;
 
         warned = false;
 
-        if (day == 5)
+        if (weekOver == true)
         {
             SceneManager.LoadScene("Game End Check");
         }

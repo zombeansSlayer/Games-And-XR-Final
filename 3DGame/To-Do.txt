@@ -4,3 +4,7 @@ Beach environment additions
 add more feel aspects
 Make the extra fish variants change the visuals of the caught screen (catching a shark will show a bass on your screen which is weird)
 Song
+
+Cap fish physical size
+AND/OR
+Keep fish below the water surface when they scale up
