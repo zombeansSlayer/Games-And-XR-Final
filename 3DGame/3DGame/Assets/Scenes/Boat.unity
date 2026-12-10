@@ -8572,7 +8572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainCam: {fileID: 2027543078}
-  anim: {fileID: 0}
+  anim: {fileID: 2027543079}
   pauseMenu: {fileID: 1711049648}
   endOfDayScreen: {fileID: 1673484437}
   rb: {fileID: 704411672}
@@ -20665,7 +20665,7 @@ Animator:
   m_GameObject: {fileID: 2027543074}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f17ce1c802d34e1438c5dec1ac18be62, type: 2}
+  m_Controller: {fileID: 9100000, guid: 767811c7c25754b4194166712b23dd84, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

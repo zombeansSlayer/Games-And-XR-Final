@@ -2,3 +2,5 @@ TO DO AFTER (whatever time remains)
 
 Beach environment additions
 add more feel aspects
+Make the extra fish variants change the visuals of the caught screen (catching a shark will show a bass on your screen which is weird)
+Song

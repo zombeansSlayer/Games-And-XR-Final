@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: b1f2582b9f4152a4e82b4a411f1c647b, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -3530,7 +3530,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 59.999756, y: 0}
+  m_AnchoredPosition: {x: 59.999817, y: 0}
   m_SizeDelta: {x: 100, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &449732181
@@ -14485,6 +14485,7 @@ MonoBehaviour:
   location: 1
   totalCash: 0
   moneyPerPound: 15
+  travelTimeJumpMod: 3
   customerSpawner: {fileID: 0}
   saveSystem: {fileID: 0}
   clock: {fileID: 0}
@@ -14511,10 +14512,6 @@ MonoBehaviour:
   dailyHit: 0
   dailyMiss: 0
   dailyUpgrades: 0
-  daySkybox: {fileID: 2100000, guid: 2209e731ce490a848927b4fdf5ffa4ef, type: 2}
-  nightSkybox: {fileID: 2100000, guid: 2d03d7616883d2d4ba26d37a96220145, type: 2}
-  directionalLight: {fileID: 1835529975}
-  nightAmount: 0
   itemsLevel: 00000000000000000000000000000000
 --- !u!4 &1531856456
 Transform:
