@@ -34,7 +34,7 @@ public class FishBehavior : MonoBehaviour
         else if (gameManager.location == 6) sizeModifier = (Random.Range(7f, 7.5f));
 
 
-        transform.localScale = Vector3.one * sizeModifier * 10 * (1 + (gameManager.itemsLevel[2] * 0.25f));
+        transform.parent.localScale = Vector3.one * Mathf.Clamp(sizeModifier * (1 + (gameManager.itemsLevel[2] * 0.25f)), 0.01f, 5);
 
         foreach (GameObject t in GameObject.FindGameObjectsWithTag("Bounds"))
         {
@@ -43,7 +43,7 @@ public class FishBehavior : MonoBehaviour
         }
         AILevel = 0;
         FishBox = FishAreaBounds[Random.Range(0, FishAreaBounds.Count)];
-        gameObject.transform.position = new Vector3(Random.Range(FishBox[0].position.x, FishBox[1].position.x), -0.6f, Random.Range(FishBox[0].position.z, FishBox[1].position.z));
+        transform.parent.position = new Vector3(Random.Range(FishBox[0].position.x, FishBox[1].position.x), -0.6f, Random.Range(FishBox[0].position.z, FishBox[1].position.z));
         floatingPosition2 = new Vector3(Random.Range(FishBox[0].position.x, FishBox[1].position.x), -0.8f, Random.Range(FishBox[0].position.z, FishBox[1].position.z));
         floatingPosition = floatingPosition2;
         moveTimer = 0;
@@ -73,7 +73,7 @@ public class FishBehavior : MonoBehaviour
             floatingPosition2 = new Vector3(0, -10, 0);
             if (moveTimer <= 0)
             {
-                Destroy(gameObject);
+                Destroy(transform.parent.gameObject);
             }
         }
         else if (AILevel == 3)
@@ -89,23 +89,23 @@ public class FishBehavior : MonoBehaviour
 
         float nearModifier = 1;
 
-        if (Vector3.Distance(gameObject.transform.position, floatingPosition) < 1 && AILevel != 3)
-            nearModifier = Vector3.Distance(gameObject.transform.position, floatingPosition);
+        if (Vector3.Distance(transform.parent.position, floatingPosition) < 1 && AILevel != 3)
+            nearModifier = Vector3.Distance(transform.parent.position, floatingPosition);
         else if (transform.position.y >= -0.4f && AILevel == 3)
             nearModifier = -transform.position.y + 0.6f;
 
         if (AILevel == 1 || AILevel == 2)
         {
-            gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, floatingPosition, Mathf.Clamp(flyingSpeed * angryModifier * sizeModifier * Time.deltaTime * nearModifier, 0, 1 * angryModifier));
+            transform.parent.position = Vector3.MoveTowards(transform.parent.position, floatingPosition, Mathf.Clamp(flyingSpeed * angryModifier * sizeModifier * Time.deltaTime * nearModifier, 0, 1 * angryModifier));
             floatingPosition = Vector3.MoveTowards(floatingPosition, floatingPosition2, flyingSpeed * angryModifier * Time.deltaTime * sizeModifier);
         }
 
         else if (AILevel == 3)
-            gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, floatingPosition, reelModifier * Time.deltaTime * nearModifier);
+            transform.parent.position = Vector3.MoveTowards(transform.parent.position, floatingPosition, reelModifier * Time.deltaTime * nearModifier);
 
         else if (AILevel == 0)
         {
-            gameObject.transform.position = Vector3.MoveTowards(gameObject.transform.position, floatingPosition, Mathf.Clamp(flyingSpeed * sizeModifier * Time.deltaTime * nearModifier, 0, 1));
+            transform.parent.position = Vector3.MoveTowards(transform.parent.position, floatingPosition, Mathf.Clamp(flyingSpeed * sizeModifier * Time.deltaTime * nearModifier, 0, 1));
             floatingPosition = Vector3.MoveTowards(floatingPosition, floatingPosition2, flyingSpeed * sizeModifier * Time.deltaTime);
         }
 

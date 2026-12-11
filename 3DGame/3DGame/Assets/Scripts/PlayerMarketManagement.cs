@@ -151,7 +151,7 @@ public class PlayerMarketManagement : MonoBehaviour
         Customer customerScript = customers.customers[0].GetComponent<Customer>();
 
         customerScript.facingPlayer = false;
-        customerScript.posToMoveTowards = new Vector3(-20, 2f, 12);
+        customerScript.posToMoveTowards = new Vector3(-20, 1.85f, 12);
         customerScript.walking = true;
         customerScript.leaving = true;
         customerScript.walkingSFX.Play();
@@ -186,25 +186,25 @@ public class PlayerMarketManagement : MonoBehaviour
         {
             fishHoldingGraphics[0].SetActive(true);
             fishHoldingGraphics[0].transform.localScale = Vector3.one;
-            fishHoldingGraphics[0].transform.localScale *= fishHolding.x;
+            fishHoldingGraphics[0].transform.localScale *= Mathf.Clamp(fishHolding.x, 0.01f, 3);
         }
         else if (chosenFish == 2 || chosenFish == 3)
         {
             fishHoldingGraphics[1].SetActive(true);
             fishHoldingGraphics[1].transform.localScale = Vector3.one;
-            fishHoldingGraphics[1].transform.localScale *= fishHolding.x;
+            fishHoldingGraphics[1].transform.localScale *= Mathf.Clamp(fishHolding.x, 0.01f, 3);
         }
         else if (chosenFish == 4 || chosenFish == 5)
         {
             fishHoldingGraphics[2].SetActive(true);
             fishHoldingGraphics[2].transform.localScale = Vector3.one;
-            fishHoldingGraphics[2].transform.localScale *= fishHolding.x;
+            fishHoldingGraphics[2].transform.localScale *= Mathf.Clamp(fishHolding.x, 0.01f, 3);
         }
         else
         {
             fishHoldingGraphics[3].SetActive(true);
             fishHoldingGraphics[3].transform.localScale = Vector3.one;
-            fishHoldingGraphics[3].transform.localScale *= fishHolding.x;
+            fishHoldingGraphics[3].transform.localScale *= Mathf.Clamp(fishHolding.x, 0.01f, 3);
         }
 
         audioManager.PlayAudio(4);

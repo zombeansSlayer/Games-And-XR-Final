@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject TitleMenu;
     [SerializeField] private GameObject SettingsMenu;
     [SerializeField] private GameObject SavesMenu;
+    [SerializeField] private GameObject KeybindsMenu;
     [SerializeField] private GameObject Buttons;
     [SerializeField] private GameObject ConfirmMenu;
     [SerializeField] private Animator transitionAnim;
@@ -21,16 +22,20 @@ public class MainMenu : MonoBehaviour
     private Animator titleAnim;
     private Animator settingsAnim;
     private Animator savesAnim;
+    private Animator keybindsAnim;
 
     private GameManager gameManager;
+    private ControlsManager controlsManager;
 
     void Start()
     {
         gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
+        controlsManager = GameObject.FindWithTag("Controls Manager").GetComponent<ControlsManager>();
 
         titleAnim = TitleMenu.GetComponent<Animator>();
         settingsAnim = SettingsMenu.GetComponent<Animator>();
         savesAnim = SavesMenu.GetComponent<Animator>();
+        keybindsAnim = KeybindsMenu.GetComponent<Animator>();
 
         titleAnim.SetTrigger("Enter");
 
@@ -85,6 +90,14 @@ public class MainMenu : MonoBehaviour
         saveStateButtons[0].SetActive(true);
     }
 
+    private void Update()
+    {
+        if (controlsManager.reel.WasPressedThisFrame())
+        {
+            Debug.Log("Reel");
+        }
+    }
+
     public void OpenSettings()
     {
         titleAnim.SetTrigger("Exit");
@@ -107,6 +120,18 @@ public class MainMenu : MonoBehaviour
     {
         titleAnim.SetTrigger("Enter");
         savesAnim.SetTrigger("Exit");
+    }
+
+    public void OpenKeys()
+    {
+        settingsAnim.SetTrigger("Exit");
+        keybindsAnim.SetTrigger("Enter");
+    }
+
+    public void CloseKeys()
+    {
+        settingsAnim.SetTrigger("Enter");
+        keybindsAnim.SetTrigger("Exit");
     }
 
     //Main Menu Functions

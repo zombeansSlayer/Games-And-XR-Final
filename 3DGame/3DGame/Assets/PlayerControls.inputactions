@@ -236,9 +236,9 @@
                 },
                 {
                     "name": "Reel",
-                    "type": "Value",
+                    "type": "PassThrough",
                     "id": "1c2bf996-e4ce-436f-9398-0ddd3e816bb5",
-                    "expectedControlType": "Axis",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -358,50 +358,6 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Aim",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "8047c3fa-7405-4623-960b-d9d119eb304b",
-                    "path": "<Gamepad>/dpad/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Reel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "e9fa6529-df21-45a5-8b7f-0c5bfa1dc430",
-                    "path": "<Gamepad>/dpad/left",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Reel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "e8966b2b-4fd5-45a3-a711-24bf029d0e2b",
-                    "path": "<Gamepad>/dpad/up",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Reel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "43bc22e9-6d18-4034-8509-b9ca6292e5a7",
-                    "path": "<Gamepad>/dpad/right",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Reel",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -556,6 +512,17 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "MenuNavForwards",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "476fd232-5997-4316-8eca-6d735d50b71f",
+                    "path": "<Gamepad>/dpad",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Reel",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

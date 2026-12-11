@@ -60,14 +60,16 @@ public class PlayerMovement : MonoBehaviour
             dayOver = true;
         }
         // PLAYER AND CAMERA MOVEMENT
-        anim.SetBool("Walking", Mathf.Abs(moveDirection.x) + Mathf.Abs(moveDirection.y) > 0);
+
+        anim.SetBool("Walking", Mathf.Abs(moveDirection.x) + Mathf.Abs(moveDirection.y) > 0 && !Cursor.visible);
+        moveDirection = controlsManager.move.ReadValue<Vector2>();
+
         if (Cursor.visible == false)
         {
             rb.constraints = RigidbodyConstraints.FreezeRotation;
 
-            moveDirection = controlsManager.move.ReadValue<Vector2>();
 
-            if (usingController && gun != null && !gun.aiming)
+            if (usingController && (gun == null || !gun.aiming))
                 lookDirection = controlsManager.look.ReadValue<Vector2>() * 6;
             else
                 lookDirection = controlsManager.look.ReadValue<Vector2>();

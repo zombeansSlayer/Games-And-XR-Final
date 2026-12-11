@@ -39,6 +39,9 @@ public class ControlUIToDisable : MonoBehaviour
         else if (!usingController)
             KeyboardUI();
 
+        if (!gameManager.controlDisplays)
+            NoneUI();
+
         if (!displayOnStart)
             RedisableGraphics();
     }

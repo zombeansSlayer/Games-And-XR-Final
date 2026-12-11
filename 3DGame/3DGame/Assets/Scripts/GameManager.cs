@@ -46,6 +46,8 @@ public class GameManager : MonoBehaviour
     public int dailyMiss;
     public int dailyUpgrades;
 
+    [HideInInspector] public bool usingController;
+
     public List<int> itemsLevel = new List<int> { 0, 0, 0, 0 }; // Advertising, Spear gun strength, Incense, Motor
 
     void Awake()
@@ -79,7 +81,6 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-
         if (itemsLevel.Count < 4)
         {
             itemsLevel = new List<int> { 0, 0, 0, 0 };

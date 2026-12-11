@@ -23,9 +23,14 @@ public class ControlsManager : MonoBehaviour
     [HideInInspector] public InputAction MenuNavBackwards;
     [HideInInspector] public InputAction MenuNavForwards;
 
+    private GameManager gameManager;
+
     private void Awake()
     {
         controls = new PlayerControls();
+
+        gameManager = GameObject.FindWithTag("Game Manager").GetComponent<GameManager>();
+        usingController = gameManager.usingController;
     }
 
     private void OnEnable()
@@ -109,7 +114,7 @@ public class ControlsManager : MonoBehaviour
 
             interact = controls.PlayerKB.Interact;
         }
-        //virtualMouse.enabled = usingController;
+        gameManager.usingController = usingController;
     }
     public void OnMovePerformed(object obj, InputActionChange change)
     {

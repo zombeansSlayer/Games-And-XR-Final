@@ -84,6 +84,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
         }
 
         caught = gameManager.currentCaught;
+        fishRespawnTimer = 10 - (gameManager.itemsLevel[2] * 2);
     }
 
     private void Update()
@@ -205,10 +206,10 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
                     reelButton.RemoveAt(i);
                 }
             }
-            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 1.5f) + 1f);
+            float strength = fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 1.5f) + 1f);
 
             if (spearProjectile != null)
-                spearProjectile.transform.position = fish.transform.position;
+                spearProjectile.transform.position = fish.transform.GetChild(0).position;
 
             float lastFrameReelTimer = reelTimer;
             reelTimer -= Time.deltaTime;
@@ -276,8 +277,8 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
                 }
             }
 
-            if (controlsManager.reel.ReadValue<float>() > 0 && reelButton.Count == 0 && reelTimer > 0 
-                || controlsManager.reel.ReadValue<float>() > 0 && reelButton.Count == 0 && reelTimer < -0.75f)
+            if (controlsManager.reel.WasPressedThisFrame() && reelButton.Count == 0 && reelTimer > 0 
+                || controlsManager.reel.WasPressedThisFrame() && reelButton.Count == 0 && reelTimer < -0.75f)
             {
                 if (reelTimer < -0.75f)
                 {
@@ -291,11 +292,11 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
 
             if (reelTimer < -0.75f)
             {
-                fish.GetComponent<FishBehavior>().reelModifier = -1 * strength;
+                fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().reelModifier = -1 * strength;
             }
             else if (reelTimer <= 0)
             {
-                fish.GetComponent<FishBehavior>().reelModifier = -3 * strength;
+                fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().reelModifier = -3 * strength;
                 if (lastFrameReelTimer > 0)
                 {
                     audioManager.PauseAudio(9);
@@ -309,7 +310,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
             }
             else if (reelTimer > 0)
             {
-                fish.GetComponent<FishBehavior>().reelModifier = 1f / strength;
+                fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().reelModifier = 1f / strength;
 
                 Vector3 targetPosition =
     crankAnchor.transform.parent.position;
@@ -324,7 +325,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
 
 
 
-            if (fish.transform.position.y >= -0.2f)
+            if (fish.transform.position.y >= 0f)
             {
                 catchFish();
             }
@@ -409,7 +410,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
                 crankAnim.SetBool("Reeling", reeling);
                 return;
             }
-            float strength = fish.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 3) + 1f);
+            float strength = fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().sizeModifier / ((gameManager.itemsLevel[1] / 3) + 1f);
 
             float clickChance = 3;
 
@@ -482,7 +483,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
         aiming = false;
         gunAnim.SetBool("Aim", aiming);
         gameManager.CursorLock(false);
-        fish.GetComponent<FishBehavior>().AILevel = 3;
+        fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().AILevel = 3;
 
         reelButtonBuffer = 3;
 
@@ -490,8 +491,8 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
     }
     private void MissFish()
     {
-        if (fish != null && fish.GetComponent<FishBehavior>().AILevel != 2) 
-            fish.GetComponent<FishBehavior>().AILevel = 1;
+        if (fish != null && fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().AILevel != 2) 
+            fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().AILevel = 1;
 
         gameManager.dailyMiss++;
     }
@@ -517,7 +518,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
         caught++;
         gameManager.currentCaught = caught;
 
-        float lbs = fish.GetComponent<FishBehavior>().sizeModifier;
+        float lbs = fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().sizeModifier;
         lbs *= 1 + (gameManager.itemsLevel[2] * 0.25f);
 
         caughtScreen = Instantiate(caughtScreenPrefab, GameObject.Find("Canvas").transform);
@@ -548,7 +549,7 @@ public class GUN : MonoBehaviour // This script was going to be a gun script, bu
 
         caughtScreen.transform.GetChild(3).gameObject.GetComponent<TextMeshProUGUI>().text = new string($"Size: {(lbs * 5):0.00} lbs\nValue: ${lbs * moneyPerPound:0.00}");
 
-        gameManager.cooler.Add(new Vector3(fish.GetComponent<FishBehavior>().sizeModifier, moneyPerPound, gameManager.location));
+        gameManager.cooler.Add(new Vector3(fish.transform.GetChild(0).gameObject.GetComponent<FishBehavior>().sizeModifier, moneyPerPound, gameManager.location));
         Destroy(fish);
         Destroy(spearProjectile);
         spear.SetActive(true);

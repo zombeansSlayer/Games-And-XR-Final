@@ -63,7 +63,7 @@ public class CustomerSpawner : MonoBehaviour
     {
         for (int i = 0; i < customers.Count; i++)
         {
-            Vector3 newPos = new Vector3(frontOfLinePosition.position.x + (customerSpacing * i), 1.85f, frontOfLinePosition.position.z);
+            Vector3 newPos = new Vector3(frontOfLinePosition.position.x + (customerSpacing * i), frontOfLinePosition.position.y, frontOfLinePosition.position.z);
 
             customers[i].GetComponent<Customer>().posToMoveTowards = newPos;
             customers[i].GetComponent<Animator>().SetInteger("Position In Line", i);
